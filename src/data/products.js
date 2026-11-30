@@ -31,6 +31,12 @@ export const PEARL_MILLET_PACKSHOTS = {
   hhb67: "/images/products/HHB67.png",
 };
 
+const PRODUCT_BANNER_ROOT = "/images/products";
+const productBanners = (folder, files) =>
+  files.map(
+    (file) =>
+      `${PRODUCT_BANNER_ROOT}/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`
+  );
 
 /* =========================================================
    PEARL MILLET PRODUCTS
@@ -51,6 +57,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi75,
     imageAlt: "Nandi 75 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 75", ["75.png", "75.1.png", "75.2.png"]),
 
     short:
       "85–88 Days. Very tall and profusely tillering plant with a very compact cylindrical panicle. Expected yield: 28–42 q/ha.",
@@ -89,6 +96,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi11,
     imageAlt: "Nandi 11 Pearl Millet seed packshot",
+    carouselImages: productBanners("product-carousel", ["11.png", "11.1.png", "11.2.png"]),
 
     short:
       "75–80 Days. Medium-tall plant (200–220 cm) with a long, compact cylindrical panicle. Expected yield: 26–34 q/ha.",
@@ -127,6 +135,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi31,
     imageAlt: "Nandi 31 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 31", ["31.png", "31.1.png", "31.2.png"]),
 
     short:
       "80–82 Days. Medium-tall plant (200–220 cm) with a long, very compact cylindrical panicle. Expected yield: 28–42 q/ha.",
@@ -165,6 +174,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi5,
     imageAlt: "Nandi 5 IMP Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 5 IMP", ["5.png", "5.1.png", "5.2.png"]),
 
     short:
       "75–80 Days. Tall plant (200–220 cm) with a long, very compact cylindrical panicle. Expected yield: 26–30 q/ha.",
@@ -203,6 +213,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi52,
     imageAlt: "Nandi 52 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 52", ["52.png", "52.1.png", "52.2.png"]),
 
     short:
       "75–80 Days with early maturity. Medium plant height (200–210 cm), long, compact panicle, and expected yield of 26–32 q/ha.",
@@ -241,6 +252,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi65,
     imageAlt: "Nandi 65 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 65", ["65.png", "65.1.png", "65.2.png"]),
 
     short:
       "80–82 Days. Medium-tall plant (180–210 cm) with a long, very compact conical panicle. Expected yield: 26–34 q/ha.",
@@ -279,6 +291,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.hiPearl51,
     imageAlt: "Hi Pearl 51 Pearl Millet seed packshot",
+    carouselImages: productBanners("Hi Pearl 51", ["P51.png", "P51.1.png", "P51.2.png"]),
 
     short:
       "80–82 Days. Medium-tall plant (200–220 cm) with a long, very compact cylindrical panicle. Expected yield: 28–38 q/ha.",
@@ -317,6 +330,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.hhb67,
     imageAlt: "HHB 67 IMP Pearl Millet seed packshot",
+    carouselImages: productBanners("HHB 67 IMP", ["67imp.png", "67imp.1.png", "67imp.2.png"]),
 
     short:
       "70–72 Days with early maturity, high tillering and drought resistance. Expected yield: 10–12 q/ha (Kharif only).",
@@ -356,6 +370,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi99,
     imageAlt: "Nandi 99 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 99", ["99.png", "99.1.png", "99.2.png"]),
 
     short:
       "72–75 Days with early maturity, high tillering and a very long 32–35 cm panicle. Expected yield: 13–15 q/ha (Kharif only).",
@@ -395,6 +410,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi61,
     imageAlt: "Nandi 61 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 61", ["61.png", "61.1.png", "61.2.png"]),
 
     short:
       "Pearl Millet variety with the supplied Nandi 61 packshot.",
@@ -431,6 +447,7 @@ export const PRODUCTS = [
 
     image: PEARL_MILLET_PACKSHOTS.nandi64,
     imageAlt: "Nandi 64 Pearl Millet seed packshot",
+    carouselImages: productBanners("Nandi 64", ["64.png", "64.1.png", "64.2.png"]),
 
     short:
       "Pearl Millet variety with the supplied Nandi 64 packshot.",
