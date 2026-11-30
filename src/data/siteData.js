@@ -46,10 +46,10 @@ export const NAV_LINKS = [
 ========================================================= */
 
 export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
-  { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-  { label: "YouTube", href: "https://youtube.com", icon: "youtube" },
+  { label: "Facebook", href: "https://www.facebook.com/nandiseedsindia/", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com/nandi_seeds/?hl=en", icon: "instagram" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/nandi-seeds/home/", icon: "linkedin" },
+  { label: "YouTube", href: "https://www.youtube.com/@NandiSeedsOfficial", icon: "youtube" },
 ];
 
 /* =========================================================
