@@ -475,47 +475,30 @@ export const PRODUCTS = [
 /* =========================================================
    PRODUCT CATEGORIES
 
-   - Preserves the core Nandi Seeds category order.
-   - Automatically appends any additional categories found
-     in PRODUCTS without duplicates.
+   - Uses only categories assigned to products in PRODUCTS.
+   - Ignores blank values and keeps category names unique.
    - Keeps "All" as the first option.
 ========================================================= */
 
-const DEFAULT_PRODUCT_CATEGORIES = [
-  "Cereals & Grains",
-  "Oilseeds",
-  "Spices",
-  "Forage & Fodder",
-  "Vegetables & Pulses",
-  "Crop Protection",
-];
+const PRODUCT_CATEGORIES = PRODUCTS.reduce((categories, product) => {
+  if (typeof product.category !== "string") {
+    return categories;
+  }
 
-const EXTRA_PRODUCT_CATEGORIES = Array.from(
-  new Set(
-    PRODUCTS
-      .map((product) => {
-        if (typeof product.category !== "string") {
-          return "";
-        }
+  const category = product.category.trim();
+  if (
+    !category ||
+    category.toLowerCase() === "all" ||
+    categories.some((existing) => existing.toLowerCase() === category.toLowerCase())
+  ) {
+    return categories;
+  }
 
-        return product.category.trim();
-      })
-      .filter(
-        (category) =>
-          category &&
-          category.toLowerCase() !== "all" &&
-          !DEFAULT_PRODUCT_CATEGORIES.includes(category)
-      )
-  )
-).sort((first, second) =>
-  first.localeCompare(second)
-);
+  categories.push(category);
+  return categories;
+}, []);
 
-export const SEED_CATEGORIES = [
-  "All",
-  ...DEFAULT_PRODUCT_CATEGORIES,
-  ...EXTRA_PRODUCT_CATEGORIES,
-];
+export const SEED_CATEGORIES = ["All", ...PRODUCT_CATEGORIES];
 
 
 /* =========================================================

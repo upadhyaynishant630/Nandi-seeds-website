@@ -159,7 +159,7 @@ function ProductDetail() {
   return (
     <div className="product-detail-page">
       {/* UNIFIED PRODUCT IMAGE + DETAILS CARD */}
-      <section className="section">
+      <section className="section product-detail-feature">
         <div className="container">
           <div className="product-unified-card">
             <div className="product-unified-media">

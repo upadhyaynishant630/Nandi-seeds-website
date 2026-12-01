@@ -1878,7 +1878,8 @@ filter:
 .product-gallery-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  flex: 1 1 auto;
+  min-height: clamp(340px, 34vw, 470px);
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.98), transparent 62%),
@@ -1991,25 +1992,45 @@ filter:
 
 .product-unified-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   overflow: hidden;
-  border: 2.5px solid var(--logo-green, #028045);
-  border-radius: 22px;
+  border: 2px solid var(--logo-green, #028045);
+  border-radius: 28px;
   background: #ffffff;
-  box-shadow: 0 18px 46px rgba(2, 128, 69, 0.09);
+  box-shadow: 0 22px 54px rgba(2, 128, 69, 0.12);
+}
+
+.product-detail-feature {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(216, 240, 222, 0.72), transparent 42%),
+    linear-gradient(125deg, #edf8ef 0%, #f5faf5 54%, #f5f4e9 100%);
 }
 
 .product-unified-media {
   position: relative;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
-  align-self: center;
+  align-self: stretch;
+  min-width: 0;
   min-height: 0;
-  padding: 0;
+  padding: clamp(14px, 2vw, 24px);
   overflow: hidden;
   border-right: 1px solid rgba(2, 128, 69, 0.14);
+  background:
+    linear-gradient(145deg, rgba(231, 244, 234, 0.88), rgba(243, 250, 245, 0.96));
+}
+
+.product-unified-media .product-gallery {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f3faf5;
+  box-shadow: 0 12px 30px rgba(13, 26, 18, 0.08);
 }
 
 .product-unified-media img {
@@ -2025,8 +2046,9 @@ filter:
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(24px, 3.6vw, 44px);
-  background: #ffffff;
+  min-width: 0;
+  padding: clamp(28px, 4vw, 56px);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 @media (max-width: 860px) {
@@ -2036,15 +2058,38 @@ filter:
 
   .product-unified-media {
     align-self: stretch;
-    min-height: 0;
+    min-height: auto;
     border-right: 0;
     border-bottom: 1px solid rgba(2, 128, 69, 0.14);
+  }
+
+  .product-gallery-stage {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .product-gallery-nav {
     flex-basis: 36px;
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-unified-card {
+    border-radius: 22px;
+  }
+
+  .product-unified-media {
+    padding: 12px;
+  }
+
+  .product-unified-media .product-gallery {
+    border-radius: 14px;
+  }
+
+  .product-unified-info {
+    padding: 26px 20px;
   }
 }
 
