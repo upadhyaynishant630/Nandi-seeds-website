@@ -23,12 +23,6 @@ import { SITE } from "../data/siteData";
 
 import "./ProductDetail.css";
 
-const PRODUCT_CAROUSEL_IMAGES = [
-  "/images/products/product-carousel/11.png",
-  "/images/products/product-carousel/11.1.png",
-  "/images/products/product-carousel/11.2.png",
-];
-
 const SPEC_META = {
   maturity: { label: "Maturity", Icon: FiCalendar },
   maturityNote: { label: "Maturity characteristic", Icon: FiInfo },
@@ -57,18 +51,18 @@ function ProductDetail() {
   const [canScrollNext, setCanScrollNext] = useState(true);
   const [canScrollSpecPrev, setCanScrollSpecPrev] = useState(false);
   const [canScrollSpecNext, setCanScrollSpecNext] = useState(true);
-  const [activeBanner, setActiveBanner] = useState(0);
+  const [activeImage, setActiveImage] = useState(0);
 
-  const bannerImages =
-    Array.isArray(product?.carouselImages) && product.carouselImages.length > 0
-      ? product.carouselImages
-      : PRODUCT_CAROUSEL_IMAGES;
+  const galleryImages = [
+    ...(product?.image ? [product.image] : []),
+    ...(Array.isArray(product?.carouselImages) ? product.carouselImages : []),
+  ].filter((src, index, images) => images.indexOf(src) === index);
 
   // Show every other currently listed product below the selected variety.
   const otherProducts = PRODUCTS.filter((item) => item.slug !== slug);
 
-  const showBanner = (index) => {
-    setActiveBanner((index + bannerImages.length) % bannerImages.length);
+  const showImage = (index) => {
+    setActiveImage((index + galleryImages.length) % galleryImages.length);
   };
 
   const updateCarouselButtons = useCallback(() => {
@@ -86,7 +80,7 @@ function ProductDetail() {
   }, []);
 
   useEffect(() => {
-    setActiveBanner(0);
+    setActiveImage(0);
     const track = carouselRef.current;
     if (track) {
       track.scrollTo({ left: 0, behavior: "auto" });
@@ -164,106 +158,95 @@ function ProductDetail() {
 
   return (
     <div className="product-detail-page">
-      {/* TOP BANNER CAROUSEL */}
-      {bannerImages.length > 0 ? (
-        <section
-          className="product-banner-carousel"
-          aria-label={`${product.name} gallery carousel`}
-        >
-          <div className="product-banner-stage">
-            {bannerImages.map((src, index) => (
-              <div
-                key={src}
-                className={`product-banner-slide ${
-                  index === activeBanner ? "product-banner-slide-active" : ""
-                }`}
-                aria-hidden={index !== activeBanner}
-              >
-                <img
-                  src={src}
-                  alt=""
-                  aria-hidden="true"
-                  className="product-banner-bg"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-                <img
-                  src={src}
-                  alt={`${product.name} showcase slide ${index + 1}`}
-                  className="product-banner-fg"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </div>
-            ))}
-
-            {bannerImages.length > 1 ? (
-              <>
-                <button
-                  type="button"
-                  className="product-banner-nav product-banner-nav-prev"
-                  onClick={() => showBanner(activeBanner - 1)}
-                  aria-label="Previous slide"
-                >
-                  <FiChevronLeft aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="product-banner-nav product-banner-nav-next"
-                  onClick={() => showBanner(activeBanner + 1)}
-                  aria-label="Next slide"
-                >
-                  <FiChevronRight aria-hidden="true" />
-                </button>
-
-                <div className="product-banner-dots" role="tablist" aria-label="Slide selector">
-                  {bannerImages.map((src, index) => (
-                    <button
-                      key={src}
-                      type="button"
-                      role="tab"
-                      aria-selected={index === activeBanner}
-                      aria-label={`Go to slide ${index + 1}`}
-                      className={`product-banner-dot ${
-                        index === activeBanner ? "product-banner-dot-active" : ""
-                      }`}
-                      onClick={() => showBanner(index)}
-                    />
-                  ))}
-                </div>
-              </>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
       {/* UNIFIED PRODUCT IMAGE + DETAILS CARD */}
       <section className="section">
         <div className="container">
           <div className="product-unified-card">
             <div className="product-unified-media">
-              {product.image ? (
-                <img
-                  src={product.image}
-                  alt={product.imageAlt || `${product.name} ${product.crop} seed packshot`}
-                  loading="eager"
-                  fetchPriority="high"
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none";
-                    const fallback = event.currentTarget.nextElementSibling;
-                    if (fallback) fallback.style.display = "flex";
-                  }}
-                />
-              ) : null}
-              <div
-                className="product-placeholder"
-                role="img"
-                aria-label={`${product.name} product image unavailable`}
-                style={{ display: product.image ? "none" : "flex" }}
-              >
-                <span>{product.name}</span>
-                <small>Packshot unavailable</small>
-              </div>
+              {galleryImages.length > 0 ? (
+                <div
+                  className="product-gallery"
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label={`${product.name} image carousel`}
+                >
+                  {galleryImages.map((src, index) => (
+                    <div
+                      key={src}
+                      className={`product-gallery-slide ${
+                        index === activeImage ? "product-gallery-slide-active" : ""
+                      }`}
+                      aria-hidden={index !== activeImage}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        aria-hidden="true"
+                        className="product-gallery-bg"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                      <img
+                        src={src}
+                        alt={
+                          src === product.image
+                            ? product.imageAlt || `${product.name} ${product.crop} seed packshot`
+                            : `${product.name} product showcase image ${index + 1}`
+                        }
+                        className="product-gallery-image"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : undefined}
+                        decoding="async"
+                      />
+                    </div>
+                  ))}
+
+                  {galleryImages.length > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        className="product-gallery-nav product-gallery-nav-prev"
+                        onClick={() => showImage(activeImage - 1)}
+                        aria-label="Previous product image"
+                      >
+                        <FiChevronLeft aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        className="product-gallery-nav product-gallery-nav-next"
+                        onClick={() => showImage(activeImage + 1)}
+                        aria-label="Next product image"
+                      >
+                        <FiChevronRight aria-hidden="true" />
+                      </button>
+                      <div className="product-gallery-dots" role="tablist" aria-label="Product image selector">
+                        {galleryImages.map((src, index) => (
+                          <button
+                            key={src}
+                            type="button"
+                            role="tab"
+                            aria-selected={index === activeImage}
+                            aria-label={`Go to product image ${index + 1}`}
+                            className={`product-gallery-dot ${
+                              index === activeImage ? "product-gallery-dot-active" : ""
+                            }`}
+                            onClick={() => showImage(index)}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  ) : null}
+                </div>
+              ) : (
+                <div
+                  className="product-placeholder"
+                  role="img"
+                  aria-label={`${product.name} product image unavailable`}
+                >
+                  <span>{product.name}</span>
+                  <small>Packshot unavailable</small>
+                </div>
+              )}
               {product.badge ? (
                 <span className="badge badge-gold product-badge">{product.badge}</span>
               ) : null}
