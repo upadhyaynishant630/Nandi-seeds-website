@@ -170,39 +170,32 @@ function ProductDetail() {
                   aria-roledescription="carousel"
                   aria-label={`${product.name} image carousel`}
                 >
-                  {galleryImages.map((src, index) => (
-                    <div
-                      key={src}
-                      className={`product-gallery-slide ${
-                        index === activeImage ? "product-gallery-slide-active" : ""
-                      }`}
-                      aria-hidden={index !== activeImage}
-                    >
-                      <img
-                        src={src}
-                        alt=""
-                        aria-hidden="true"
-                        className="product-gallery-bg"
-                        loading={index === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                      />
-                      <img
-                        src={src}
-                        alt={
-                          src === product.image
-                            ? product.imageAlt || `${product.name} ${product.crop} seed packshot`
-                            : `${product.name} product showcase image ${index + 1}`
-                        }
-                        className="product-gallery-image"
-                        loading={index === 0 ? "eager" : "lazy"}
-                        fetchPriority={index === 0 ? "high" : undefined}
-                        decoding="async"
-                      />
-                    </div>
-                  ))}
-
+                  <div className="product-gallery-stage">
+                    {galleryImages.map((src, index) => (
+                      <div
+                        key={src}
+                        className={`product-gallery-slide ${
+                          index === activeImage ? "product-gallery-slide-active" : ""
+                        }`}
+                        aria-hidden={index !== activeImage}
+                      >
+                        <img
+                          src={src}
+                          alt={
+                            src === product.image
+                              ? product.imageAlt || `${product.name} ${product.crop} seed packshot`
+                              : `${product.name} product showcase image ${index + 1}`
+                          }
+                          className="product-gallery-image"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : undefined}
+                          decoding="async"
+                        />
+                      </div>
+                    ))}
+                  </div>
                   {galleryImages.length > 1 ? (
-                    <>
+                    <div className="product-gallery-controls">
                       <button
                         type="button"
                         className="product-gallery-nav product-gallery-nav-prev"
@@ -210,14 +203,6 @@ function ProductDetail() {
                         aria-label="Previous product image"
                       >
                         <FiChevronLeft aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        className="product-gallery-nav product-gallery-nav-next"
-                        onClick={() => showImage(activeImage + 1)}
-                        aria-label="Next product image"
-                      >
-                        <FiChevronRight aria-hidden="true" />
                       </button>
                       <div className="product-gallery-dots" role="tablist" aria-label="Product image selector">
                         {galleryImages.map((src, index) => (
@@ -234,7 +219,15 @@ function ProductDetail() {
                           />
                         ))}
                       </div>
-                    </>
+                      <button
+                        type="button"
+                        className="product-gallery-nav product-gallery-nav-next"
+                        onClick={() => showImage(activeImage + 1)}
+                        aria-label="Next product image"
+                      >
+                        <FiChevronRight aria-hidden="true" />
+                      </button>
+                    </div>
                   ) : null}
                 </div>
               ) : (
