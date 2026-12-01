@@ -186,15 +186,14 @@ function Footer() {
               className="footer-credit-link"
               aria-label="Developed by VirtuMedia"
             >
+              <span>Developed By</span>
               <img
                 src="/images/logo/virtumedia-logo.png"
                 alt=""
                 width="20"
                 height="20"
               />
-              <span>
-                Developed By <strong>VirtuMedia</strong>
-              </span>
+              <strong>VirtuMedia</strong>
             </a>
           </div>
 
