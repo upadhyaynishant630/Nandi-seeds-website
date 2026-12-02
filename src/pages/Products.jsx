@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { FiArrowRight, FiSearch, FiSliders } from "react-icons/fi";
+import { FiArrowRight, FiChevronDown, FiSearch, FiSliders } from "react-icons/fi";
 
 import PageHero from "../component/PageHero";
 import { PRODUCTS, SEED_CATEGORIES } from "../data/products";
@@ -11,6 +11,7 @@ import "./Products.css";
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
+  const categorySelectRef = useRef(null);
 
   const requestedCategory = searchParams.get("category");
   const activeCategory = SEED_CATEGORIES.includes(requestedCategory)
@@ -25,6 +26,18 @@ function Products() {
 
     setSearchParams({ category });
   };
+
+  useEffect(() => {
+    const closeCategoryMenu = (event) => {
+      const menu = categorySelectRef.current;
+      if (menu?.open && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+
+    document.addEventListener("pointerdown", closeCategoryMenu);
+    return () => document.removeEventListener("pointerdown", closeCategoryMenu);
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -83,20 +96,49 @@ function Products() {
               />
             </label>
 
-            <label className="products-category-filter" htmlFor="products-category">
+            <div className="products-category-filter">
               <span>Category</span>
-              <select
-                id="products-category"
-                value={activeCategory}
-                onChange={(event) => setCategory(event.target.value)}
+              <details
+                ref={categorySelectRef}
+                className="products-category-select"
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.currentTarget.open = false;
+                    event.currentTarget.querySelector("summary").focus();
+                  }
+                }}
               >
-                {SEED_CATEGORIES.map((category) => (
-                  <option key={category} value={category}>
-                    {category === "All" ? "All products" : category}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <summary
+                  aria-label={`Category: ${
+                    activeCategory === "All" ? "All products" : activeCategory
+                  }`}
+                >
+                  {activeCategory === "All" ? "All products" : activeCategory}
+                  <FiChevronDown aria-hidden="true" />
+                </summary>
+                <div
+                  className="products-category-options"
+                  role="group"
+                  aria-label="Product categories"
+                >
+                  {SEED_CATEGORIES.map((category) => (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={activeCategory === category}
+                      onClick={() => {
+                        const menu = categorySelectRef.current;
+                        menu.open = false;
+                        menu.querySelector("summary").focus();
+                        setCategory(category);
+                      }}
+                    >
+                      {category === "All" ? "All products" : category}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            </div>
 
             <span className="products-count" aria-live="polite">
               <FiSliders aria-hidden="true" />

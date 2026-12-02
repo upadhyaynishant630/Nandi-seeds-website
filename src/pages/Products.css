@@ -1048,6 +1048,7 @@ transform: translateY(-2px);
 }
 
 .products-category-filter {
+  min-width: 0;
   display: grid;
   flex: 0 1 220px;
   gap: 5px;
@@ -1056,24 +1057,100 @@ transform: translateY(-2px);
   font-weight: 750;
 }
 
-.products-category-filter select {
+.products-category-select {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.products-category-select[open] {
+  z-index: 20;
+}
+
+.products-category-select > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
+  min-width: 0;
   min-height: 46px;
-  padding: 10px 38px 10px 14px;
+  padding: 10px 14px;
+  overflow: hidden;
   border: 1.5px solid var(--logo-green, #028045);
   border-radius: 12px;
-  background-color: #fff;
+  background: #fff;
   color: var(--ink, #183425);
-  font: inherit;
   font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
+  list-style: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.products-category-filter select:focus-visible {
+.products-category-select > summary::-webkit-details-marker {
+  display: none;
+}
+
+.products-category-select > summary svg {
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.products-category-select[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.products-category-select > summary:hover {
+  border-color: var(--logo-green-dark, #016335);
+}
+
+.products-category-select > summary:focus-visible {
   border-color: var(--logo-green-dark, #016335);
   outline: none;
   box-shadow: 0 0 0 4px rgba(2, 128, 69, 0.16);
+}
+
+.products-category-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(240px, 45vh);
+  padding: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(13, 26, 18, 0.16);
+}
+
+.products-category-options button {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.products-category-options button:hover,
+.products-category-options button[aria-pressed="true"] {
+  background: var(--green-100);
+  color: var(--green-800);
 }
 
 /* Permanent Nandi logo-green border on every product card. */
@@ -1129,6 +1206,20 @@ transform: translateY(-2px);
 }
 
 @media (max-width: 720px) {
+  .products-filter {
+    padding-block: 12px;
+  }
+
+  .products-filter-inner {
+    gap: 12px;
+  }
+
+  .products-search {
+    flex: 0 1 auto;
+    width: 100%;
+    min-width: 0;
+  }
+
   .products-results-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1138,6 +1229,11 @@ transform: translateY(-2px);
   .products-category-filter {
     width: 100%;
     flex-basis: auto;
+    min-width: 0;
+  }
+
+  .products-page .products-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .products-page .products-card-media {
@@ -1147,7 +1243,9 @@ transform: translateY(-2px);
 
 @media (prefers-reduced-motion: reduce) {
   .products-page .products-card,
-  .products-category-filter select {
+  .products-category-select > summary,
+  .products-category-select > summary svg,
+  .products-category-options button {
     transition: none;
   }
 }
