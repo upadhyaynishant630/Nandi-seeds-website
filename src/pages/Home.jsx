@@ -185,7 +185,9 @@ function HomeFeaturedProductCard({ product, isDuplicate = false }) {
 ========================================================= */
 
 function Home() {
-  const featuredProducts = PRODUCTS;
+  const featuredProducts = PRODUCTS.filter(
+    (product) => product.category !== "Biology Seeds",
+  );
   const previewServices = SERVICES.slice(0, 3);
   const [activeSlide, setActiveSlide] = useState(0);
   const [carouselHovered, setCarouselHovered] = useState(false);

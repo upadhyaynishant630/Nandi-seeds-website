@@ -9,7 +9,12 @@ import { getProductCardSpecs } from "../utils/productCardSpecs";
 import "./Products.css";
 
 const BIOLOGY_CATEGORY = "Biology Seeds";
-const PRODUCT_FILTERS = [...SEED_CATEGORIES, BIOLOGY_CATEGORY];
+const SEEDS_GROUP = "Seeds";
+const PRODUCT_FILTERS = [
+  "All",
+  SEEDS_GROUP,
+  ...SEED_CATEGORIES.filter((category) => category !== "All"),
+];
 
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,7 +26,7 @@ function Products() {
     ? requestedCategory
     : "All";
   const activeHeading =
-    activeCategory === "All"
+    activeCategory === "All" || activeCategory === SEEDS_GROUP
       ? "Seeds"
       : activeCategory === BIOLOGY_CATEGORY
         ? BIOLOGY_CATEGORY
@@ -53,7 +58,10 @@ function Products() {
 
     return PRODUCTS.filter((product) => {
       const matchesCategory =
-        activeCategory === "All" || product.category === activeCategory;
+        activeCategory === "All" ||
+        (activeCategory === SEEDS_GROUP
+          ? product.category !== BIOLOGY_CATEGORY
+          : product.category === activeCategory);
 
       const searchableSpecs = Object.values(product.specs ?? {}).join(" ");
       const searchableHighlights = Array.isArray(product.highlights)

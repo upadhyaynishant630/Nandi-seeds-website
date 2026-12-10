@@ -38,6 +38,10 @@ const productBanners = (folder, files) =>
       `${PRODUCT_BANNER_ROOT}/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`
   );
 
+const BIOLOGY_PACKSHOT_ROOT = "/images/products/biology%20Seeds/fwdcornproductdetails";
+const biologyPackshot = (filename) =>
+  `${BIOLOGY_PACKSHOT_ROOT}/${encodeURIComponent(filename)}`;
+
 /* =========================================================
    PEARL MILLET PRODUCTS
 ========================================================= */
@@ -466,6 +470,296 @@ export const PRODUCTS = [
       plantHeight: "180–210 cm",
       panicle: "Long, very compact conical panicle",
       growthHabit: "Erect and fully exerted panicle",
+    },
+  },
+
+  /* =====================================================
+     BIOLOGY SEEDS - HYBRID MAIZE
+  ===================================================== */
+
+  {
+    slug: "nandi-402",
+    name: "Nandi 402",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 402 Packshot_4 kg.png"),
+    imageAlt: "Nandi 402 Hybrid Maize seed packshot",
+    short:
+      "105–115 days. High yield potential, bold and uniform cobs, and a strong stay-green crop.",
+    description:
+      "Nandi 402 is a hybrid maize variety with 105–115 days maturity. It has high yield potential, bold and uniform cobs, and a strong stay-green crop. Expected yield: Kharif 60–80 q/ha; Rabi 80–110 q/ha.",
+    highlights: [
+      "High yield potential",
+      "Bold and uniform cobs",
+      "Strong and stay-green crop",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 60–80 q/ha; Rabi 80–110 q/ha",
+    ],
+    specs: {
+      maturity: "105–115 Days",
+      expectedYield: "Kharif 60–80 q/ha; Rabi 80–110 q/ha",
+      plantType: "Strong and stay-green crop",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "nandi-404",
+    name: "Nandi 404",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 404 Packshot_4 kg.png"),
+    imageAlt: "Nandi 404 Hybrid Maize seed packshot",
+    short:
+      "95–105 days. Assured yield under adverse conditions, with bold, well-filled cobs and stay-green characteristics.",
+    description:
+      "Nandi 404 is a dual-purpose hybrid maize variety with 95–105 days maturity. It offers assured yield under adverse conditions, bold and well-filled cobs, and stay-green characteristics until maturity. Expected yield: Kharif 50–70 q/ha.",
+    highlights: [
+      "Assured yield under adverse conditions",
+      "Bold, well-filled cobs",
+      "Dual-purpose hybrid",
+      "Stay-green characteristics until maturity",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 50–70 q/ha",
+    ],
+    specs: {
+      maturity: "95–105 Days",
+      expectedYield: "Kharif 50–70 q/ha",
+      plantType: "Stay-green until maturity",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "nandi-407",
+    name: "Nandi 407",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 407 Packshot_4 kg.png"),
+    imageAlt: "Nandi 407 Hybrid Maize seed packshot",
+    short:
+      "92–100 days. High-yielding hybrid with attractive, bold grains and disease-tolerant characteristics.",
+    description:
+      "Nandi 407 is a high-yielding hybrid maize variety with 92–100 days maturity. It has attractive, bold grains, disease-tolerant characteristics, and flexibility across seasons. Expected yield: Kharif 45–60 q/ha.",
+    highlights: [
+      "High-yielding hybrid",
+      "Attractive, bold grains",
+      "Disease-tolerant characteristics",
+      "Flexible across seasons",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 45–60 q/ha",
+    ],
+    specs: {
+      maturity: "92–100 Days",
+      expectedYield: "Kharif 45–60 q/ha",
+      tolerance: "Disease-tolerant characteristics",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "paraam",
+    name: "Paraam",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Paraam Packshot_4 kg.png"),
+    imageAlt: "Paraam Hybrid Maize seed packshot",
+    short:
+      "105–115 days. Assured yield under rainfed conditions, with strong, well-filled cobs and lodging tolerance.",
+    description:
+      "Paraam is a hybrid maize variety with 105–115 days maturity. It offers assured yield under rainfed conditions, strong and well-filled cobs, stay-green characteristics, and lodging tolerance. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
+    highlights: [
+      "Assured yield under rainfed conditions",
+      "Strong and well-filled cobs",
+      "Stay-green characteristics",
+      "Lodging-tolerant crop",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+    ],
+    specs: {
+      maturity: "105–115 Days",
+      expectedYield: "Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+      plantType: "Stay-green crop",
+      tolerance: "Lodging-tolerant",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "hi-corn-2005",
+    name: "Hi Corn 2005",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Hi-Corn 2005 Packshot_4 kg.png"),
+    imageAlt: "Hi Corn 2005 Hybrid Maize seed packshot",
+    short:
+      "105–115 days. High yield potential with bold, attractive cobs and wide adaptability.",
+    description:
+      "Hi Corn 2005 is a hybrid maize variety with 105–115 days maturity. It has high yield potential, bold and attractive cobs, and resilient, widely adaptable characteristics. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
+    highlights: [
+      "High yield potential",
+      "Bold and attractive cobs",
+      "Resilient and widely adaptable",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+    ],
+    specs: {
+      maturity: "105–115 Days",
+      expectedYield: "Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+      plantType: "Resilient and widely adaptable",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "nandi-415",
+    name: "Nandi 415",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 415 Packshot_4 kg.png"),
+    imageAlt: "Nandi 415 Hybrid Maize seed packshot",
+    short:
+      "100–105 days. Early maturity with high yield potential, uniform grains, and a strong stay-green plant.",
+    description:
+      "Nandi 415 is a hybrid maize variety with 100–105 days maturity. It combines early maturity with high yield potential, uniform and attractive grains, and a strong stay-green plant. Expected yield: Kharif 60–75 q/ha; Rabi 80–95 q/ha.",
+    highlights: [
+      "Early maturity with high yield potential",
+      "Uniform and attractive grains",
+      "Strong stay-green plant",
+      "Grain type: Capsule",
+      "Expected yield: Kharif 60–75 q/ha; Rabi 80–95 q/ha",
+    ],
+    specs: {
+      maturity: "100–105 Days",
+      expectedYield: "Kharif 60–75 q/ha; Rabi 80–95 q/ha",
+      plantType: "Strong stay-green plant",
+      grainType: "Capsule",
+    },
+  },
+  {
+    slug: "nandi-441",
+    name: "Nandi 441",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 441 Packshot_4 kg.png"),
+    imageAlt: "Nandi 441 Hybrid Maize seed packshot",
+    short:
+      "105–115 days. High-yielding, dual-season hybrid with large cobs and bold orange kernels.",
+    description:
+      "Nandi 441 is a high-yielding, dual-season hybrid maize variety with 105–115 days maturity. It has large cobs with bold orange kernels and is suitable for both grain and fodder purposes. Expected yield: Kharif 65–85 q/ha; Rabi 80–100 q/ha.",
+    highlights: [
+      "High-yielding, dual-season hybrid",
+      "Large cobs with bold orange kernels",
+      "Suitable for grain and fodder purposes",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 65–85 q/ha; Rabi 80–100 q/ha",
+    ],
+    specs: {
+      maturity: "105–115 Days",
+      expectedYield: "Kharif 65–85 q/ha; Rabi 80–100 q/ha",
+      season: "Kharif and Rabi",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "leader",
+    name: "Leader",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Leader.png"),
+    imageAlt: "Leader Hybrid Maize seed packshot",
+    short:
+      "92–100 days. High-yielding hybrid with attractive, bold grains and disease-tolerant characteristics.",
+    description:
+      "Leader is a high-yielding hybrid maize variety with 92–100 days maturity. It has attractive, bold grains, disease-tolerant characteristics, and flexibility across seasons. Expected yield: Kharif 45–60 q/ha.",
+    highlights: [
+      "High-yielding hybrid",
+      "Attractive, bold grains",
+      "Disease-tolerant characteristics",
+      "Flexible across seasons",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 45–60 q/ha",
+    ],
+    specs: {
+      maturity: "92–100 Days",
+      expectedYield: "Kharif 45–60 q/ha",
+      tolerance: "Disease-tolerant characteristics",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "missile",
+    name: "Missile",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Missile Packshot_4 kg.png"),
+    imageAlt: "Missile Hybrid Maize seed packshot",
+    short:
+      "105–115 days. High yield potential, excellent grain quality, and good crop tolerance and performance.",
+    description:
+      "Missile is a hybrid maize variety with 105–115 days maturity. It has high yield potential, excellent grain quality, and good crop tolerance and performance. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
+    highlights: [
+      "High yield potential",
+      "Excellent grain quality",
+      "Good crop tolerance and performance",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+    ],
+    specs: {
+      maturity: "105–115 Days",
+      expectedYield: "Kharif 60–75 q/ha; Rabi 60–85 q/ha",
+      tolerance: "Good crop tolerance and performance",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
+    },
+  },
+  {
+    slug: "nandi-414",
+    name: "Nandi 414",
+    crop: "Hybrid Maize",
+    category: "Biology Seeds",
+    badge: null,
+    image: biologyPackshot("Nandi Nandi 414 Packshot_4 kg.png"),
+    imageAlt: "Nandi 414 Hybrid Maize seed packshot",
+    short:
+      "80–90 days. High yield potential with uniform, solid cobs and good heat tolerance.",
+    description:
+      "Nandi 414 is a hybrid maize variety with 80–90 days maturity. It has high yield potential, uniform and solid cobs, excellent grain quality, and good heat tolerance. It is suitable for dual-purpose grain and fodder use. Expected yield: Spring 30–50 q/ha.",
+    highlights: [
+      "High yield potential",
+      "Uniform and solid cobs",
+      "Excellent grain quality",
+      "Good heat tolerance",
+      "Suitable for dual-purpose grain and fodder",
+      "Grain type: Capsule",
+      "Grain color: Light Orange",
+      "Expected yield: Spring 30–50 q/ha",
+    ],
+    specs: {
+      maturity: "80–90 Days",
+      expectedYield: "Spring 30–50 q/ha",
+      tolerance: "Good heat tolerance",
+      grainType: "Capsule",
+      grainColor: "Light Orange",
     },
   },
 

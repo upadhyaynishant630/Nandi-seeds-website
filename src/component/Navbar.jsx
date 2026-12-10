@@ -146,7 +146,7 @@ function Navbar() {
                       id="navbar-product-types"
                     >
                       <Link
-                        to="/products"
+                        to="/products?category=Seeds"
                         className="nav-products-dropdown-link"
                         onClick={closeMenu}
                       >
