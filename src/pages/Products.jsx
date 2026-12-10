@@ -3,18 +3,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { FiArrowRight, FiChevronDown, FiSearch, FiSliders } from "react-icons/fi";
 
 import PageHero from "../component/PageHero";
-import { PRODUCTS, SEED_CATEGORIES } from "../data/products";
+import { PRODUCTS } from "../data/products";
 import { getProductCardSpecs } from "../utils/productCardSpecs";
 
 import "./Products.css";
 
 const BIOLOGY_CATEGORY = "Biology Seeds";
 const SEEDS_GROUP = "Seeds";
-const PRODUCT_FILTERS = [
-  "All",
-  SEEDS_GROUP,
-  ...SEED_CATEGORIES.filter((category) => category !== "All"),
-];
+const PRODUCT_FILTERS = [SEEDS_GROUP, BIOLOGY_CATEGORY];
 
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -24,20 +20,10 @@ function Products() {
   const requestedCategory = searchParams.get("category");
   const activeCategory = PRODUCT_FILTERS.includes(requestedCategory)
     ? requestedCategory
-    : "All";
-  const activeHeading =
-    activeCategory === "All" || activeCategory === SEEDS_GROUP
-      ? "Seeds"
-      : activeCategory === BIOLOGY_CATEGORY
-        ? BIOLOGY_CATEGORY
-        : `${activeCategory} varieties`;
+    : SEEDS_GROUP;
+  const activeHeading = activeCategory;
 
   const setCategory = (category) => {
-    if (category === "All") {
-      setSearchParams({});
-      return;
-    }
-
     setSearchParams({ category });
   };
 
@@ -58,7 +44,6 @@ function Products() {
 
     return PRODUCTS.filter((product) => {
       const matchesCategory =
-        activeCategory === "All" ||
         (activeCategory === SEEDS_GROUP
           ? product.category !== BIOLOGY_CATEGORY
           : product.category === activeCategory);
@@ -87,7 +72,6 @@ function Products() {
 
   const clearFilters = () => {
     setQuery("");
-    setCategory("All");
   };
 
   return (
@@ -126,11 +110,9 @@ function Products() {
                 }}
               >
                 <summary
-                  aria-label={`Category: ${
-                    activeCategory === "All" ? "All products" : activeCategory
-                  }`}
+                  aria-label={`Category: ${activeCategory}`}
                 >
-                  {activeCategory === "All" ? "All products" : activeCategory}
+                  {activeCategory}
                   <FiChevronDown aria-hidden="true" />
                 </summary>
                 <div
@@ -150,7 +132,7 @@ function Products() {
                         setCategory(category);
                       }}
                     >
-                      {category === "All" ? "All products" : category}
+                      {category}
                     </button>
                   ))}
                 </div>
