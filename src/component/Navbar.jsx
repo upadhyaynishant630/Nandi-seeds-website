@@ -9,7 +9,6 @@ import {
 } from "react-icons/fi";
 
 import { NAV_LINKS, SITE } from "../data/siteData";
-import { SEED_CATEGORIES } from "../data/products";
 
 import "./Navbar.css";
 
@@ -17,10 +16,6 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-
-  const productCategories = SEED_CATEGORIES.filter(
-    (category) => category !== "All",
-  );
 
   // Keep the existing sticky-header behaviour.
   useEffect(() => {
@@ -65,9 +60,6 @@ function Navbar() {
 
   const navClass = ({ isActive }) =>
     isActive ? "nav-link nav-link-active" : "nav-link";
-
-  const categoryPath = (category) =>
-    `/products?category=${encodeURIComponent(category)}`;
 
   return (
     <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
@@ -141,9 +133,9 @@ function Navbar() {
                         type="button"
                         className="nav-products-toggle"
                         onClick={() => setProductsOpen((open) => !open)}
-                        aria-label="Toggle product categories"
+                        aria-label="Toggle product types"
                         aria-expanded={productsOpen}
-                        aria-controls="navbar-product-categories"
+                        aria-controls="navbar-product-types"
                       >
                         <FiChevronDown aria-hidden="true" />
                       </button>
@@ -151,27 +143,22 @@ function Navbar() {
 
                     <div
                       className="nav-products-dropdown"
-                      id="navbar-product-categories"
+                      id="navbar-product-types"
                     >
-                      <NavLink
+                      <Link
                         to="/products"
-                        end
                         className="nav-products-dropdown-link"
                         onClick={closeMenu}
                       >
-                        All Products
-                      </NavLink>
-
-                      {productCategories.map((category) => (
-                        <Link
-                          key={category}
-                          to={categoryPath(category)}
-                          className="nav-products-dropdown-link"
-                          onClick={closeMenu}
-                        >
-                          {category}
-                        </Link>
-                      ))}
+                        Seeds
+                      </Link>
+                      <Link
+                        to="/products?category=Biology%20Seeds"
+                        className="nav-products-dropdown-link"
+                        onClick={closeMenu}
+                      >
+                        Biology Seeds
+                      </Link>
                     </div>
                   </div>
                 );

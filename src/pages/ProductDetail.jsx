@@ -281,53 +281,7 @@ function ProductDetail() {
         </div>
       </section>
 
-      {/* SPEC ICONS ON BACKGROUND OVERLAY WITH < / > CONTROLS */}
-      {specRows.length > 0 ? (
-        <section
-          className="product-spec-overlay-band"
-          aria-label={`${product.name} key specifications`}
-        >
-          <div className="container product-spec-overlay-shell">
-            <button
-              type="button"
-              className="product-spec-overlay-btn"
-              onClick={() => scrollSpecStrip(-1)}
-              disabled={!canScrollSpecPrev}
-              aria-label="Previous specifications"
-            >
-              <FiChevronLeft aria-hidden="true" />
-            </button>
-
-            <ul
-              ref={specStripRef}
-              className="product-spec-overlay-strip"
-              onScroll={updateSpecButtons}
-            >
-              {specRows.map(({ key, label, value, Icon }) => (
-                <li className="product-spec-overlay-item" key={key}>
-                  <span className="product-spec-overlay-icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <div className="product-spec-overlay-text">
-                    <span>{label}</span>
-                    <strong>{value}</strong>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              type="button"
-              className="product-spec-overlay-btn"
-              onClick={() => scrollSpecStrip(1)}
-              disabled={!canScrollSpecNext}
-              aria-label="Next specifications"
-            >
-              <FiChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        </section>
-      ) : null}
+      
 
       {/* ALL OTHER AVAILABLE PRODUCTS */}
       {otherProducts.length > 0 ? (

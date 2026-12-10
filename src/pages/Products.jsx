@@ -8,15 +8,24 @@ import { getProductCardSpecs } from "../utils/productCardSpecs";
 
 import "./Products.css";
 
+const BIOLOGY_CATEGORY = "Biology Seeds";
+const PRODUCT_FILTERS = [...SEED_CATEGORIES, BIOLOGY_CATEGORY];
+
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const categorySelectRef = useRef(null);
 
   const requestedCategory = searchParams.get("category");
-  const activeCategory = SEED_CATEGORIES.includes(requestedCategory)
+  const activeCategory = PRODUCT_FILTERS.includes(requestedCategory)
     ? requestedCategory
     : "All";
+  const activeHeading =
+    activeCategory === "All"
+      ? "Seeds"
+      : activeCategory === BIOLOGY_CATEGORY
+        ? BIOLOGY_CATEGORY
+        : `${activeCategory} varieties`;
 
   const setCategory = (category) => {
     if (category === "All") {
@@ -121,7 +130,7 @@ function Products() {
                   role="group"
                   aria-label="Product categories"
                 >
-                  {SEED_CATEGORIES.map((category) => (
+                  {PRODUCT_FILTERS.map((category) => (
                     <button
                       key={category}
                       type="button"
@@ -154,7 +163,7 @@ function Products() {
           <div className="products-results-heading">
             <div>
               <span className="products-eyebrow">NANDI SEEDS CATALOGUE</span>
-              <h2>{activeCategory === "All" ? "All available products" : `${activeCategory} varieties`}</h2>
+              <h2>{activeHeading}</h2>
             </div>
             <p>Showing {filteredProducts.length} of {PRODUCTS.length} products</p>
           </div>

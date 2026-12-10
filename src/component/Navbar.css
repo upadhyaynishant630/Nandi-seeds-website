@@ -1492,6 +1492,7 @@ body.menu-is-open {
   .nav-products-dropdown-link {
     min-height: 42px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
