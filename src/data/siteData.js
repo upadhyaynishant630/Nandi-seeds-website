@@ -58,12 +58,9 @@ export const SOCIAL_LINKS = [
 ========================================================= */
 
 export const SEED_CATEGORY_LINKS = [
-  { label: "Cereals & Grains", to: "/products?category=Cereals%20%26%20Grains" },
-  { label: "Oilseeds", to: "/products?category=Oilseeds" },
-  { label: "Spices", to: "/products?category=Spices" },
-  { label: "Forage & Fodder", to: "/products?category=Forage%20%26%20Fodder" },
-  { label: "Vegetables & Pulses", to: "/products?category=Vegetables%20%26%20Pulses" },
-  { label: "Crop Protection", to: "/products?category=Crop%20Protection" },
+  
+  { label: "seeds", to: "/products?category=Oilseeds" },
+  { label: "Biology seeds ", to: "/products?category=Biology%20Seeds" },
 ];
 
 
