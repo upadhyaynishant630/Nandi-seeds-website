@@ -8,7 +8,7 @@ import { resolveIcon } from "../data/icons";
 import "./Services.css";
 
 /* =========================================================
-   Services
+   Agri Solutions
    Everything we do around the seed: production, trials,
    testing, treatment, advisory and dealer support.
 ========================================================= */
@@ -18,9 +18,9 @@ function Services() {
     <div className="services-page">
       <PageHero
        
-        title="Support that runs the whole season"
+        title="Agri Solutions"
         subtitle="Seed quality is where we start. Trials, lab testing, treatment and agronomy advisory are what keep the crop on track after sowing."
-        breadcrumb="Services"
+        breadcrumb="Agri Solutions"
       />
 
       {/* =================================================

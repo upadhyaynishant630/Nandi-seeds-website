@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
@@ -63,7 +63,11 @@ function App() {
 
           <Route path="/products/:slug" element={<ProductDetail />} />
 
-          <Route path="/services" element={<Services />} />
+          <Route path="/agri-solutions" element={<Services />} />
+          <Route
+            path="/services"
+            element={<Navigate to="/agri-solutions" replace />}
+          />
 
           <Route path="/gallery" element={<Gallery />} />
 

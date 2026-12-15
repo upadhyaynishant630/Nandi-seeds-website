@@ -438,7 +438,7 @@ function Dealers() {
               <FiArrowRight aria-hidden="true" />
             </Link>
 
-            <Link className="btn btn-ghost-light" to="/services">
+            <Link className="btn btn-ghost-light" to="/agri-solutions">
               Dealer Support Services
             </Link>
           </div>

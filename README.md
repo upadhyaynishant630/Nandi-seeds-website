@@ -101,7 +101,8 @@ Nandi-seeds-website/
 | `/about`              | `About`         | Story, mission, values, certifications     |
 | `/products`           | `Products`      | Searchable catalogue with category filter  |
 | `/products/:slug`     | `ProductDetail` | Full specification for one variety         |
-| `/services`           | `Services`      | Services, delivery process, FAQ            |
+| `/agri-solutions`     | `Services`      | Agri solutions, delivery process, FAQ       |
+| `/services`           | Redirect        | Redirects to `/agri-solutions`              |
 | `/gallery`            | `Gallery`       | Filterable photo grid                      |
 | `/dealers`            | `Dealers`       | Dealership pitch + application form        |
 | `/contact`            | `Contact`       | Enquiry form + contact details             |

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   FiSend,
   FiMapPin,
@@ -39,7 +40,15 @@ const SUBJECT_OPTIONS = [
 ];
 
 function Contact() {
-  const [formValues, setFormValues] = useState(INITIAL_FORM);
+  const [searchParams] = useSearchParams();
+  const productName = searchParams.get("product");
+  const initialForm = productName
+    ? {
+        ...INITIAL_FORM,
+        message: `I'm interested in ${productName}. Please share availability and details.`,
+      }
+    : INITIAL_FORM;
+  const [formValues, setFormValues] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");

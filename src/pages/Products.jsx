@@ -255,8 +255,8 @@ function Products() {
               Contact Our Team
               <FiArrowRight aria-hidden="true" />
             </Link>
-            <Link className="btn btn-ghost-light" to="/services">
-              Explore Services
+            <Link className="btn btn-ghost-light" to="/agri-solutions">
+              Explore Agri Solutions
             </Link>
           </div>
         </div>

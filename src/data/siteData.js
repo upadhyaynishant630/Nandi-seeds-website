@@ -35,8 +35,8 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Products", to: "/products" },
-  { label: "Services", to: "/services" },
+  { label: "Seeds", to: "/products" },
+  { label: "Agri Solutions", to: "/agri-solutions" },
   { label: "Gallery", to: "/gallery" },
   { label: "Dealers", to: "/dealers" },
 ];

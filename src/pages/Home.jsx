@@ -718,9 +718,9 @@ function Home() {
           <div className="home-services-more">
             <Link
               className="btn btn-ghost-light"
-              to="/services"
+              to="/agri-solutions"
             >
-              See all services
+              See all Agri Solutions
               <FiArrowRight aria-hidden="true" />
             </Link>
           </div>

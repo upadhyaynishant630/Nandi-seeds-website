@@ -252,7 +252,7 @@ function ProductDetail() {
 
               {highlights.length > 0 ? (
                 <>
-                  <h3 className="product-subheading">Key characteristics</h3>
+                  <h2 className="product-subheading">Key characteristics</h2>
                   <ul className="tick-list product-highlights">
                     {highlights.map((point) => (
                       <li key={point}>
@@ -265,7 +265,10 @@ function ProductDetail() {
               ) : null}
 
               <div className="product-actions">
-                <Link className="btn btn-primary" to="/contact">
+                <Link
+                  className="btn btn-primary"
+                  to={`/contact?product=${encodeURIComponent(product.name)}`}
+                >
                   Enquire About This Variety
                   <FiArrowRight aria-hidden="true" />
                 </Link>
