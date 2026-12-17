@@ -425,6 +425,7 @@ export const PRODUCTS = [
     highlights: [
       "Pearl Millet variety",
       "Official Nandi 61 packshot",
+      "The supplied official packshot is displayed in full without cropping.",
     ],
 
     specs: {
@@ -462,6 +463,7 @@ export const PRODUCTS = [
     highlights: [
       "Pearl Millet variety",
       "Official Nandi 64 packshot",
+      "The supplied official packshot is displayed in full without cropping.",
     ],
 
     specs: {
@@ -481,7 +483,7 @@ export const PRODUCTS = [
     slug: "nandi-402",
     name: "Nandi 402",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 402 Packshot_4 kg.png"),
     imageAlt: "Nandi 402 Hybrid Maize seed packshot",
@@ -490,6 +492,7 @@ export const PRODUCTS = [
     description:
       "Nandi 402 is a hybrid maize variety with 105–115 days maturity. It has high yield potential, bold and uniform cobs, and a strong stay-green crop. Expected yield: Kharif 60–80 q/ha; Rabi 80–110 q/ha.",
     highlights: [
+      "105–115 days maturity",
       "High yield potential",
       "Bold and uniform cobs",
       "Strong and stay-green crop",
@@ -509,7 +512,7 @@ export const PRODUCTS = [
     slug: "nandi-404",
     name: "Nandi 404",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 404 Packshot_4 kg.png"),
     imageAlt: "Nandi 404 Hybrid Maize seed packshot",
@@ -518,6 +521,7 @@ export const PRODUCTS = [
     description:
       "Nandi 404 is a dual-purpose hybrid maize variety with 95–105 days maturity. It offers assured yield under adverse conditions, bold and well-filled cobs, and stay-green characteristics until maturity. Expected yield: Kharif 50–70 q/ha.",
     highlights: [
+      "95–105 days maturity",
       "Assured yield under adverse conditions",
       "Bold, well-filled cobs",
       "Dual-purpose hybrid",
@@ -538,7 +542,7 @@ export const PRODUCTS = [
     slug: "nandi-407",
     name: "Nandi 407",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 407 Packshot_4 kg.png"),
     imageAlt: "Nandi 407 Hybrid Maize seed packshot",
@@ -547,6 +551,7 @@ export const PRODUCTS = [
     description:
       "Nandi 407 is a high-yielding hybrid maize variety with 92–100 days maturity. It has attractive, bold grains, disease-tolerant characteristics, and flexibility across seasons. Expected yield: Kharif 45–60 q/ha.",
     highlights: [
+      "92–100 days maturity",
       "High-yielding hybrid",
       "Attractive, bold grains",
       "Disease-tolerant characteristics",
@@ -567,7 +572,7 @@ export const PRODUCTS = [
     slug: "paraam",
     name: "Paraam",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Paraam Packshot_4 kg.png"),
     imageAlt: "Paraam Hybrid Maize seed packshot",
@@ -576,6 +581,7 @@ export const PRODUCTS = [
     description:
       "Paraam is a hybrid maize variety with 105–115 days maturity. It offers assured yield under rainfed conditions, strong and well-filled cobs, stay-green characteristics, and lodging tolerance. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
     highlights: [
+      "105–115 days maturity",
       "Assured yield under rainfed conditions",
       "Strong and well-filled cobs",
       "Stay-green characteristics",
@@ -597,7 +603,7 @@ export const PRODUCTS = [
     slug: "hi-corn-2005",
     name: "Hi Corn 2005",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Hi-Corn 2005 Packshot_4 kg.png"),
     imageAlt: "Hi Corn 2005 Hybrid Maize seed packshot",
@@ -606,6 +612,7 @@ export const PRODUCTS = [
     description:
       "Hi Corn 2005 is a hybrid maize variety with 105–115 days maturity. It has high yield potential, bold and attractive cobs, and resilient, widely adaptable characteristics. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
     highlights: [
+      "105–115 days maturity",
       "High yield potential",
       "Bold and attractive cobs",
       "Resilient and widely adaptable",
@@ -625,7 +632,7 @@ export const PRODUCTS = [
     slug: "nandi-415",
     name: "Nandi 415",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 415 Packshot_4 kg.png"),
     imageAlt: "Nandi 415 Hybrid Maize seed packshot",
@@ -634,6 +641,7 @@ export const PRODUCTS = [
     description:
       "Nandi 415 is a hybrid maize variety with 100–105 days maturity. It combines early maturity with high yield potential, uniform and attractive grains, and a strong stay-green plant. Expected yield: Kharif 60–75 q/ha; Rabi 80–95 q/ha.",
     highlights: [
+      "100–105 days maturity",
       "Early maturity with high yield potential",
       "Uniform and attractive grains",
       "Strong stay-green plant",
@@ -651,7 +659,7 @@ export const PRODUCTS = [
     slug: "nandi-441",
     name: "Nandi 441",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 441 Packshot_4 kg.png"),
     imageAlt: "Nandi 441 Hybrid Maize seed packshot",
@@ -660,6 +668,7 @@ export const PRODUCTS = [
     description:
       "Nandi 441 is a high-yielding, dual-season hybrid maize variety with 105–115 days maturity. It has large cobs with bold orange kernels and is suitable for both grain and fodder purposes. Expected yield: Kharif 65–85 q/ha; Rabi 80–100 q/ha.",
     highlights: [
+      "105–115 days maturity",
       "High-yielding, dual-season hybrid",
       "Large cobs with bold orange kernels",
       "Suitable for grain and fodder purposes",
@@ -679,7 +688,7 @@ export const PRODUCTS = [
     slug: "leader",
     name: "Leader",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Leader.png"),
     imageAlt: "Leader Hybrid Maize seed packshot",
@@ -688,6 +697,7 @@ export const PRODUCTS = [
     description:
       "Leader is a high-yielding hybrid maize variety with 92–100 days maturity. It has attractive, bold grains, disease-tolerant characteristics, and flexibility across seasons. Expected yield: Kharif 45–60 q/ha.",
     highlights: [
+      "92–100 days maturity",
       "High-yielding hybrid",
       "Attractive, bold grains",
       "Disease-tolerant characteristics",
@@ -708,7 +718,7 @@ export const PRODUCTS = [
     slug: "missile",
     name: "Missile",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Missile Packshot_4 kg.png"),
     imageAlt: "Missile Hybrid Maize seed packshot",
@@ -717,6 +727,7 @@ export const PRODUCTS = [
     description:
       "Missile is a hybrid maize variety with 105–115 days maturity. It has high yield potential, excellent grain quality, and good crop tolerance and performance. Expected yield: Kharif 60–75 q/ha; Rabi 60–85 q/ha.",
     highlights: [
+      "105–115 days maturity",
       "High yield potential",
       "Excellent grain quality",
       "Good crop tolerance and performance",
@@ -736,7 +747,7 @@ export const PRODUCTS = [
     slug: "nandi-414",
     name: "Nandi 414",
     crop: "Hybrid Maize",
-    category: "Biology Seeds",
+    category: "Biological",
     badge: null,
     image: biologyPackshot("Nandi Nandi 414 Packshot_4 kg.png"),
     imageAlt: "Nandi 414 Hybrid Maize seed packshot",
@@ -745,6 +756,7 @@ export const PRODUCTS = [
     description:
       "Nandi 414 is a hybrid maize variety with 80–90 days maturity. It has high yield potential, uniform and solid cobs, excellent grain quality, and good heat tolerance. It is suitable for dual-purpose grain and fodder use. Expected yield: Spring 30–50 q/ha.",
     highlights: [
+      "80–90 days maturity",
       "High yield potential",
       "Uniform and solid cobs",
       "Excellent grain quality",

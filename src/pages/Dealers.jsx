@@ -433,7 +433,7 @@ function Dealers() {
           </div>
 
           <div className="cta-band-actions">
-            <Link className="btn btn-gold" to="/products">
+            <Link className="btn btn-gold" to="/seeds">
               View Seed Range
               <FiArrowRight aria-hidden="true" />
             </Link>

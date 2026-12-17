@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import {
-  FiChevronDown,
-  FiMail,
-  FiMenu,
-  FiPhone,
-  FiX,
-} from "react-icons/fi";
+import { FiMail, FiMenu, FiPhone, FiX } from "react-icons/fi";
 
 import { NAV_LINKS, SITE } from "../data/siteData";
 
@@ -15,7 +9,6 @@ import "./Navbar.css";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
 
   // Keep the existing sticky-header behaviour.
   useEffect(() => {
@@ -40,12 +33,11 @@ function Navbar() {
     };
   }, [menuOpen]);
 
-  // Close the mobile menu and category dropdown with Escape.
+  // Close the mobile menu with Escape.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        setProductsOpen(false);
       }
     };
 
@@ -55,7 +47,6 @@ function Navbar() {
 
   const closeMenu = () => {
     setMenuOpen(false);
-    setProductsOpen(false);
   };
 
   const navClass = ({ isActive }) =>
@@ -112,69 +103,17 @@ function Navbar() {
               </button>
             </div>
 
-            {/* NAVIGATION LINKS + DATA-DRIVEN PRODUCTS DROPDOWN */}
-            {NAV_LINKS.map((link) => {
-              if (link.to === "/products") {
-                return (
-                  <div
-                    className={`nav-products ${productsOpen ? "nav-products-open" : ""}`}
-                    key={link.to}
-                  >
-                    <div className="nav-products-trigger">
-                      <NavLink
-                        to={link.to}
-                        className={navClass}
-                        onClick={closeMenu}
-                      >
-                        {link.label}
-                      </NavLink>
-
-                      <button
-                        type="button"
-                        className="nav-products-toggle"
-                        onClick={() => setProductsOpen((open) => !open)}
-                        aria-label="Toggle product types"
-                        aria-expanded={productsOpen}
-                        aria-controls="navbar-product-types"
-                      >
-                        <FiChevronDown aria-hidden="true" />
-                      </button>
-                    </div>
-
-                    <div
-                      className="nav-products-dropdown"
-                      id="navbar-product-types"
-                    >
-                      <Link
-                        to="/products?category=Seeds"
-                        className="nav-products-dropdown-link"
-                        onClick={closeMenu}
-                      >
-                        Seeds
-                      </Link>
-                      <Link
-                        to="/products?category=Biology%20Seeds"
-                        className="nav-products-dropdown-link"
-                        onClick={closeMenu}
-                      >
-                        Biology Seeds
-                      </Link>
-                    </div>
-                  </div>
-                );
-              }
-
-              return (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={navClass}
-                  onClick={closeMenu}
-                >
-                  {link.label}
-                </NavLink>
-              );
-            })}
+            {/* PRIMARY NAVIGATION LINKS */}
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={navClass}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </NavLink>
+            ))}
 
             {/* CONTACT BUTTON */}
             <NavLink

@@ -32,10 +32,13 @@ export const SITE = {
    Order here drives both the desktop and mobile menu.
 ========================================================= */
 
+export const BIOLOGICAL_LABEL = "Biological";
+
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Seeds", to: "/products" },
+  { label: "Seeds", to: "/seeds" },
+  { label: BIOLOGICAL_LABEL, to: "/biological" },
   { label: "Agri Solutions", to: "/agri-solutions" },
   { label: "Gallery", to: "/gallery" },
   { label: "Dealers", to: "/dealers" },
@@ -54,13 +57,12 @@ export const SOCIAL_LINKS = [
 
 /* =========================================================
    SEED RANGE SHORTCUTS (footer)
-   These deep-link into the Products page filter.
+   These link to the public seed ranges.
 ========================================================= */
 
 export const SEED_CATEGORY_LINKS = [
-  
-  { label: "seeds", to: "/products?category=Oilseeds" },
-  { label: "Biology seeds ", to: "/products?category=Biology%20Seeds" },
+  { label: "Seeds", to: "/seeds" },
+  { label: BIOLOGICAL_LABEL, to: "/biological" },
 ];
 
 

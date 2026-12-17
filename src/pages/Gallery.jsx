@@ -117,7 +117,7 @@ function Gallery() {
               <FiArrowRight aria-hidden="true" />
             </Link>
 
-            <Link className="btn btn-ghost-light" to="/products">
+            <Link className="btn btn-ghost-light" to="/seeds">
               View Seed Range
             </Link>
           </div>

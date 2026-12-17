@@ -19,7 +19,7 @@ import {
 
 import PageHero from "../component/PageHero";
 import { getProductBySlug, PRODUCTS } from "../data/products";
-import { SITE } from "../data/siteData";
+import { BIOLOGICAL_LABEL, SITE } from "../data/siteData";
 
 import "./ProductDetail.css";
 
@@ -45,6 +45,8 @@ function formatSpecLabel(key) {
 function ProductDetail() {
   const { slug } = useParams();
   const product = getProductBySlug(slug);
+  const productBasePath =
+    product?.category === BIOLOGICAL_LABEL ? "/biological" : "/seeds";
   const carouselRef = useRef(null);
   const specStripRef = useRef(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -124,11 +126,11 @@ function ProductDetail() {
           eyebrow="Not Found"
           title="This variety is not in our catalogue"
           subtitle="The link may be outdated or the variety may no longer be listed. Browse the current catalogue to view available seed varieties."
-          breadcrumb="Products"
+          breadcrumb="Seeds"
         />
         <section className="section-tight">
           <div className="container product-missing">
-            <Link className="btn btn-primary" to="/products">
+            <Link className="btn btn-primary" to={productBasePath}>
               <FiArrowLeft aria-hidden="true" />
               Back to Catalogue
             </Link>
@@ -248,7 +250,6 @@ function ProductDetail() {
             <div className="product-unified-info">
               <span className="product-crop">{product.crop} · {product.category}</span>
               <h1 className="product-name">{product.name}</h1>
-              <p className="product-description">{product.description}</p>
 
               {highlights.length > 0 ? (
                 <>
@@ -327,7 +328,10 @@ function ProductDetail() {
               >
                 {otherProducts.map((item) => (
                   <li key={item.slug} className="product-related-card">
-                    <Link to={`/products/${item.slug}`} className="product-related-card-link">
+                    <Link
+                      to={`/${item.category === BIOLOGICAL_LABEL ? "biological" : "seeds"}/${item.slug}`}
+                      className="product-related-card-link"
+                    >
                       <div className="product-related-media">
                         {item.image ? (
                           <img

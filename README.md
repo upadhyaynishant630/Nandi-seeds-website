@@ -99,8 +99,10 @@ Nandi-seeds-website/
 | --------------------- | --------------- | ------------------------------------------ |
 | `/`                   | `Home`          | Hero, stats, featured seeds, testimonials  |
 | `/about`              | `About`         | Story, mission, values, certifications     |
-| `/products`           | `Products`      | Searchable catalogue with category filter  |
-| `/products/:slug`     | `ProductDetail` | Full specification for one variety         |
+| `/seeds`              | `Products`      | Searchable seed catalogue                  |
+| `/seeds/:slug`        | `ProductDetail` | Full characteristics for one variety       |
+| `/biological`         | `Products`      | Biological seed catalogue                   |
+| `/biological/:slug`   | `ProductDetail` | Full characteristics for one variety       |
 | `/agri-solutions`     | `Services`      | Agri solutions, delivery process, FAQ       |
 | `/services`           | Redirect        | Redirects to `/agri-solutions`              |
 | `/gallery`            | `Gallery`       | Filterable photo grid                      |
@@ -108,9 +110,8 @@ Nandi-seeds-website/
 | `/contact`            | `Contact`       | Enquiry form + contact details             |
 | `*`                   | `NotFound`      | 404 fallback                               |
 
-The `/products` filter is reflected in the URL, for example
-`/products?category=Cereals`, so the footer shortcuts and shared links
-open the correct tab.
+Legacy `/products` and `/products/:slug` URLs redirect to their `/seeds`
+equivalents. The former Biology Seeds category URL redirects to `/biological`.
 
 ---
 

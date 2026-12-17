@@ -30,7 +30,7 @@ function NotFound() {
             Back to Home
           </Link>
 
-          <Link className="btn btn-outline" to="/products">
+          <Link className="btn btn-outline" to="/seeds">
             <FiSearch aria-hidden="true" />
             Browse Seeds
           </Link>

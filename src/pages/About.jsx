@@ -243,7 +243,7 @@ function About() {
                 className="about-panel-link"
                 to={
                   active.id === "products"
-                    ? "/products"
+                    ? "/seeds"
                     : "/contact"
                 }
               >

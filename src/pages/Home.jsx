@@ -18,6 +18,7 @@ import {
   SERVICES,
   PROCESS_STEPS,
   TESTIMONIALS,
+  BIOLOGICAL_LABEL,
 } from "../data/siteData";
 import { PRODUCTS } from "../data/products";
 import { resolveIcon } from "../data/icons";
@@ -151,7 +152,7 @@ function HomeFeaturedProductCard({ product, isDuplicate = false }) {
   return (
     <li className="card card-hover home-product">
       <Link
-        to={`/products/${product.slug}`}
+        to={`/seeds/${product.slug}`}
         tabIndex={isDuplicate ? -1 : undefined}
       >
         <div className="home-product-media">
@@ -186,7 +187,7 @@ function HomeFeaturedProductCard({ product, isDuplicate = false }) {
 
 function Home() {
   const featuredProducts = PRODUCTS.filter(
-    (product) => product.category !== "Biology Seeds",
+    (product) => product.category !== BIOLOGICAL_LABEL,
   );
   const previewServices = SERVICES.slice(0, 3);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -299,7 +300,7 @@ function Home() {
             </p>
 
             <div className="home-hero-actions">
-              <Link className="btn btn-primary" to="/products">
+              <Link className="btn btn-primary" to="/seeds">
                 Explore Our Seeds
                 <FiArrowRight aria-hidden="true" />
               </Link>
@@ -535,7 +536,7 @@ function Home() {
         <div className="container">
           {/* Browse Full Catalogue */}
           <div className="home-featured-more">
-            <Link className="btn btn-outline" to="/products">
+            <Link className="btn btn-outline" to="/seeds">
               Browse the full catalogue
               <FiArrowRight aria-hidden="true" />
             </Link>
