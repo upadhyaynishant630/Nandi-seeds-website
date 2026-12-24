@@ -59,15 +59,34 @@
   transform: rotate(90deg);
 }
 
-/* Center: Official Nandi Seeds Bull + Wordmark Logo (color-adaptive alpha mask) */
+/* Center: Official Nandi Seeds Bull + Wordmark Logo (fixed green alpha mask) */
 .fm-header__brand {
+  position: relative;
+  isolation: isolate;
   justify-self: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: clamp(76px, 5.5vw, 88px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 3px;
+  background: transparent;
   color: inherit;
   text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fm-header__brand::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: inherit;
+  background: rgba(244, 250, 246, 0.78);
+  box-shadow: 0 5px 20px rgba(13, 26, 18, 0.16);
+  backdrop-filter: blur(12px);
+  content: "";
 }
 
 .fm-header__brand:hover {
@@ -78,7 +97,7 @@
   display: block;
   width: clamp(58px, 4.4vw, 72px);
   aspect-ratio: 380 / 352;
-  background-color: currentColor;
+  background-color: var(--logo-green);
   -webkit-mask-image: url("/images/logo/nandi-seeds-logo-transparent.png");
   mask-image: url("/images/logo/nandi-seeds-logo-transparent.png");
   -webkit-mask-size: contain;
@@ -88,10 +107,7 @@
   -webkit-mask-position: center;
   mask-position: center;
   transition: background-color 0.35s ease;
-}
-
-.fm-header--olive .fm-nandi-logo-mask {
-  background-color: var(--logo-green);
+  filter: drop-shadow(0 2px 3px rgba(13, 26, 18, 0.3));
 }
 
 /* Right: SEEDS · BIOLOGICAL · CONTACT US */
