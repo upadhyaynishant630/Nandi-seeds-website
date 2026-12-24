@@ -16,28 +16,27 @@ import Dealers from "./pages/Dealers";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { getProductBySlug } from "./data/products";
-import { BIOLOGICAL_LABEL } from "./data/siteData";
 
 import "./App.css";
 import "./styles/editorial.css";
 
 function LegacyProductsRedirect() {
   const location = useLocation();
-  const legacyCategory = new URLSearchParams(location.search).get("category");
-  const isLegacyBiologicalPage =
-    location.pathname === "/products" &&
-    (legacyCategory === "Biology Seeds" || legacyCategory === BIOLOGICAL_LABEL);
   const legacySlug = location.pathname.split("/")[2];
   const legacyProduct = getProductBySlug(legacySlug);
-  const targetBase =
-    isLegacyBiologicalPage || legacyProduct?.category === BIOLOGICAL_LABEL
-      ? "/biological"
-      : "/seeds";
+  const targetBase = "/seeds";
   const pathname = location.pathname.replace(/^\/products(?=\/|$)/, targetBase);
+  const isBiologicalDetail =
+    location.pathname.startsWith("/biological/") ||
+    (legacySlug && !legacyProduct);
 
   return (
     <Navigate
-      to={{ pathname, search: location.search, hash: location.hash }}
+      to={{
+        pathname: isBiologicalDetail ? "/biological" : pathname,
+        search: location.search,
+        hash: location.hash,
+      }}
       replace
     />
   );
@@ -86,7 +85,10 @@ function App() {
           <Route path="/biological" element={<Products isBiological />} />
 
           <Route path="/seeds/:slug" element={<ProductDetail />} />
-          <Route path="/biological/:slug" element={<ProductDetail />} />
+          <Route
+            path="/biological/:slug"
+            element={<Navigate to="/seeds" replace />}
+          />
           <Route path="/products" element={<LegacyProductsRedirect />} />
           <Route path="/products/:slug" element={<LegacyProductsRedirect />} />
 

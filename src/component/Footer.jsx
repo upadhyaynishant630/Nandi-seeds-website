@@ -23,7 +23,7 @@ function Footer() {
             <div className="fm-footer__col">
               <span className="fm-footer__heading">SEED RANGE</span>
               <Link to="/seeds">PEARL MILLET HYBRIDS</Link>
-              <Link to="/biological">BIOLOGICAL HYBRID MAIZE</Link>
+              <Link to="/biological">BIOLOGICAL — COMING SOON</Link>
               <Link to="/seeds">STARTER TRIAL PACKS</Link>
             </div>
 

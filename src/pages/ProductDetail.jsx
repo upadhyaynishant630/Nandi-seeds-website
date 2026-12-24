@@ -10,7 +10,7 @@ import {
   SplitWords,
 } from "../component/ui/InteractivePrimitives";
 import { getProductBySlug, PRODUCTS } from "../data/products";
-import { BIOLOGICAL_LABEL, SITE } from "../data/siteData";
+import { SITE } from "../data/siteData";
 
 const SPEC_LABELS = {
   maturity: "Maturity",
@@ -42,8 +42,7 @@ function ProductView({ product }) {
     ...(Array.isArray(product.carouselImages) ? product.carouselImages : []),
   ].filter((src, i, arr) => arr.indexOf(src) === i);
 
-  const isBio = product.category === BIOLOGICAL_LABEL;
-  const basePath = isBio ? "/biological" : "/seeds";
+  const basePath = "/seeds";
   const specs = Object.entries(product.specs ?? {}).filter(
     ([, v]) => v !== undefined && v !== null && v !== "",
   );
@@ -134,7 +133,7 @@ function ProductView({ product }) {
           <div className="ed-crumbs" style={{ color: "rgba(1,99,53,.65)" }}>
             <Link to="/">Home</Link>
             <span>/</span>
-            <Link to={basePath}>{isBio ? "Biological" : "Seeds"}</Link>
+            <Link to={basePath}>Seeds</Link>
             <span>/ {product.name}</span>
           </div>
 

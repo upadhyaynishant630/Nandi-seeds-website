@@ -46,7 +46,7 @@ const biologyPackshot = (filename) =>
    PEARL MILLET PRODUCTS
 ========================================================= */
 
-export const PRODUCTS = [
+const RAW_PRODUCTS = [
 
   /* =====================================================
      01. NANDI 75
@@ -776,6 +776,11 @@ export const PRODUCTS = [
   },
 
 ];
+
+export const PRODUCTS = RAW_PRODUCTS.map((product) => ({
+  ...product,
+  category: "Seeds",
+}));
 
 
 /* =========================================================

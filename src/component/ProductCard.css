@@ -17,7 +17,7 @@
 .fm-product-card:hover {
   background:
     radial-gradient(circle at 50% 22%, rgba(244, 237, 230, 0.2) 0%, transparent 64%),
-    #6f8342;
+    var(--logo-green, #028045);
 }
 
 .fm-product-card__stage {

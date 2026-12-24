@@ -32,13 +32,11 @@ export const SITE = {
    Order here drives both the desktop and mobile menu.
 ========================================================= */
 
-export const BIOLOGICAL_LABEL = "Biological";
-
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Seeds", to: "/seeds" },
-  { label: BIOLOGICAL_LABEL, to: "/biological" },
+  { label: "Biological", to: "/biological" },
   { label: "Agri Solutions", to: "/agri-solutions" },
   { label: "Gallery", to: "/gallery" },
   { label: "Dealers", to: "/dealers" },
@@ -62,7 +60,7 @@ export const SOCIAL_LINKS = [
 
 export const SEED_CATEGORY_LINKS = [
   { label: "Seeds", to: "/seeds" },
-  { label: BIOLOGICAL_LABEL, to: "/biological" },
+  { label: "Biological", to: "/biological" },
 ];
 
 

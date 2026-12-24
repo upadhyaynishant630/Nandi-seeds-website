@@ -7,7 +7,7 @@ import "./Navbar.css";
 const MENU_DESCRIPTIONS = {
   "/": "OVERVIEW & AGRONOMIC STORY",
   "/seeds": "HIGH-YIELD PEARL MILLET HYBRIDS",
-  "/biological": "DUAL-SEASON HYBRID MAIZE PORTFOLIO",
+  "/biological": "COMING SOON — CONTENT WILL BE SHARED SOON",
   "/agri-solutions": "TRIALS, LAB TESTING & BIO-COATING",
   "/about": "BREEDING HERITAGE SINCE 1994",
   "/gallery": "DEMO PLOTS, LABS & GROWER MEETS",

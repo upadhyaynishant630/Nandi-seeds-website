@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
 
-import { BIOLOGICAL_LABEL } from "../data/siteData";
-
 import "./ProductCard.css";
 
 /* Sage product card: packshot breaks out above the card. */
 
 function ProductCard({ product, style }) {
-  const isBio = product.category === BIOLOGICAL_LABEL;
-  const detailUrl = `/${isBio ? "biological" : "seeds"}/${product.slug}`;
+  const detailUrl = `/seeds/${product.slug}`;
   const maturity = product.specs?.maturity || "CERTIFIED";
   const yieldVal =
     product.specs?.expectedYield || product.specs?.season || "LAB TESTED";

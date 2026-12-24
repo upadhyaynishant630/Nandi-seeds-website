@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-  BIOLOGICAL_LABEL,
   CERTIFICATIONS,
   PROCESS_STEPS,
   SERVICES,
@@ -32,7 +31,6 @@ const PAGE_SIZE = 4;
 
 function Home() {
   const [heroOffset, setHeroOffset] = useState(0);
-  const [productTab, setProductTab] = useState("seeds"); // "seeds" | "biological"
   const [pageIdx, setPageIdx] = useState(0);
   const [productStagger, setProductStagger] = useState(1);
   const [activeService, setActiveService] = useState(0);
@@ -74,16 +72,7 @@ function Home() {
     };
   }, []);
 
-  const seedProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.category !== BIOLOGICAL_LABEL),
-    []
-  );
-  const biologicalProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.category === BIOLOGICAL_LABEL),
-    []
-  );
-
-  const activeList = productTab === "biological" ? biologicalProducts : seedProducts;
+  const activeList = useMemo(() => PRODUCTS, []);
   const totalPages = Math.max(1, Math.ceil(activeList.length / PAGE_SIZE));
   const safePage = Math.min(pageIdx, totalPages - 1);
   const sliceStart =
@@ -91,11 +80,6 @@ function Home() {
       ? activeList.length - PAGE_SIZE
       : safePage * PAGE_SIZE;
   const visibleProducts = activeList.slice(sliceStart, sliceStart + PAGE_SIZE);
-
-  const switchTab = (tab) => {
-    setProductTab(tab);
-    setPageIdx(0);
-  };
 
   return (
     <div className="fm-home" data-custom-motion="true">
@@ -158,7 +142,7 @@ function Home() {
                 EXPLORE SEEDS
               </DotButton>
               <DotButton to="/biological" variant="white">
-                BIOLOGICAL RANGE
+                BIOLOGICAL — COMING SOON
               </DotButton>
             </div>
           </div>
@@ -261,30 +245,9 @@ function Home() {
             </div>
 
             <div className="fm-products__controls">
-              <div
-                className="fm-products__tabs"
-                role="tablist"
-                aria-label="Seed categories"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={productTab === "seeds"}
-                  className={productTab === "seeds" ? "is-active" : ""}
-                  onClick={() => switchTab("seeds")}
-                >
-                  PEARL MILLET ({seedProducts.length})
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={productTab === "biological"}
-                  className={productTab === "biological" ? "is-active" : ""}
-                  onClick={() => switchTab("biological")}
-                >
-                  HYBRID MAIZE · BIOLOGICAL ({biologicalProducts.length})
-                </button>
-              </div>
+              <span className="fm-eyebrow-olive">
+                ALL SEEDS ({activeList.length})
+              </span>
 
               <div className="fm-products__pager">
                 <button
@@ -312,8 +275,7 @@ function Home() {
 
           <div className="fm-products__grid">
             {visibleProducts.map((product, idx) => {
-              const isBio = product.category === BIOLOGICAL_LABEL;
-              const detailUrl = `/${isBio ? "biological" : "seeds"}/${product.slug}`;
+              const detailUrl = `/seeds/${product.slug}`;
               const offsetPx = Math.round(idx * 16 * productStagger);
               const maturity = product.specs?.maturity || "CERTIFIED";
               const yieldVal =
@@ -386,13 +348,8 @@ function Home() {
           </div>
 
           <div className="fm-products__more">
-            <DotButton
-              to={productTab === "biological" ? "/biological" : "/seeds"}
-              variant="green"
-            >
-              {productTab === "biological"
-                ? "VIEW ALL BIOLOGICAL VARIETIES"
-                : "VIEW ALL PEARL MILLET SEEDS"}
+            <DotButton to="/seeds" variant="green">
+              VIEW ALL SEEDS
             </DotButton>
           </div>
         </div>
