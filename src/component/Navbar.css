@@ -1,1334 +1,386 @@
 /* =========================================================
-   NANDI SEEDS + BIOSTADT
-   FLOATING PILL NAVBAR  (Desktop | Tablet | Mobile)
-
-   Design reference : dark floating pill, logo + divider,
-                      pill links, white active pill,
-                      glowing call-to-action button.
-   Brand colours    : Nandi green #1f7a3d (site theme colour)
-   All existing class names are kept - no HTML changes.
+   FARM MINERALS 3-POINT TRANSPARENT HEADER & EDITORIAL DRAWER
 ========================================================= */
 
-
-/* =========================================================
-   DESIGN TOKENS
-========================================================= */
-
-.navbar {
-  /* floating pill */
---nv-pill-bg: rgb(54 161 105 / 86%);
-  --nv-pill-bg-scrolled: rgb(54 161 105 / 86%);
-  --nv-pill-border: rgba(255, 255, 255, 0.1);
-  --nv-divider: rgba(255, 255, 255, 0.16);
-
-  /* links */
-  --nv-text: rgba(255, 255, 255, 0.78);
-  --nv-hover-bg: rgba(255, 255, 255, 0.1);
-  --nv-active-bg: #f2faf4;
-  --nv-active-text: #14472b;
-
-  /* call-to-action */
-  --nv-cta-1: #35b873;
-  --nv-cta-2: #1f7a3d;
-  --nv-cta-3: #15602f;
-  --nv-glow: rgba(53, 184, 115, 0.45);
-
-  /* utility bar */
-  --nv-utility-bg: #123b27;
-
-  /* mobile drawer (light surface so colour logos stay visible) */
-  --nv-drawer-bg: #ffffff;
-  --nv-ink: #1c281f;
-  --nv-ink-soft: #4d5b50;
-  --nv-line: #e3e9e4;
-  --nv-soft: #f3f6f3;
-  --nv-green-50: #eef8f0;
-  --nv-green-100: #dff1e3;
-  --nv-green-700: #1f7a3d;
-  --nv-green-800: #14472b;
-
-  /* spacing */
-  --nv-logo-gap: clamp(10px, 1.4vw, 20px);
-}
-
-
-/* =========================================================
-   GLOBAL NAVBAR
-========================================================= */
-
-.navbar,
-.navbar *,
-.navbar *::before,
-.navbar *::after {
-  box-sizing: border-box;
-}
-
-header.navbar,
-.navbar {
-  position: sticky;
+.fm-header {
+  position: fixed;
   top: 0;
+  right: 0;
   left: 0;
-  z-index: 1200;
-
-  width: 100%;
-  max-width: 100%;
-
+  z-index: 1100;
+  height: 84px;
   background: transparent;
-  isolation: isolate;
+  pointer-events: none;
+  transition:
+    color 0.35s ease,
+    background-color 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.navbar img {
-  display: block;
-  max-width: 100%;
+.fm-header--cream {
+  color: var(--fm-beige, #f4ede6);
 }
 
-
-/* =========================================================
-   UTILITY / ANNOUNCEMENT BAR
-========================================================= */
-
-.navbar-utility {
-  position: relative;
-  z-index: 1;
-
-  width: 100%;
-  background: var(--nv-utility-bg);
-  color: rgba(255, 255, 255, 0.92);
-
-  font-size: 0.78rem;
-  line-height: 1.3;
+.fm-header--olive {
+  color: var(--fm-main-green, #404f1d);
 }
 
-.navbar-utility-inner {
-  display: flex;
+.fm-header__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  width: 100%;
-  min-width: 0;
-  min-height: 37px;
-
-  padding-inline: clamp(14px, 3vw, 42px);
+  height: 100%;
+  padding-inline: clamp(16px, 1.88vw, 36px);
 }
 
-.utility-item {
+.fm-header__menu-trigger,
+.fm-header__brand,
+.fm-header__right {
+  pointer-events: auto;
+}
+
+/* Left: Botanical Cross + MENU */
+.fm-header__menu-trigger {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
+  padding: 6px 0;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 0.88vw, 0.98rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
 
-  min-width: 0;
-  max-width: 100%;
+.fm-header__menu-trigger:hover .fm-header__cross {
+  transform: rotate(90deg);
+}
 
+/* Center: Official Nandi Seeds Bull + Wordmark Logo (color-adaptive alpha mask) */
+.fm-header__brand {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: inherit;
   text-decoration: none;
-
-  transition: color 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.utility-item svg {
-  flex: 0 0 auto;
-  font-size: 0.95rem;
+.fm-header__brand:hover {
+  transform: scale(1.04);
 }
 
-.utility-item span {
-  min-width: 0;
-}
-
-.utility-item:hover {
-  color: #fff;
-}
-
-.utility-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-
-  gap: 20px;
-  min-width: 0;
-}
-
-.utility-right .utility-item {
-  white-space: nowrap;
-}
-
-
-/* =========================================================
-   MAIN NAVBAR WRAPPER  (full-width edge-to-edge bar)
-========================================================= */
-
-.navbar-container {
-  position: relative;
-
-  width: 100%;
-  padding: 0;
-
-  border: 0;
-  border-bottom: 1px solid var(--nv-pill-border);
-  border-radius: 0;
-
-  background-color: var(--nv-pill-bg);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0) 60%
-  );
-
-  box-shadow:
-    0 10px 28px -12px rgba(5, 22, 13, 0.42),
-    0 2px 6px rgba(5, 22, 13, 0.14);
-
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-/* Glass blur lives on a pseudo-element on purpose.
-   backdrop-filter on .navbar-container itself would trap the
-   fixed-position mobile drawer inside the bar. */
-.navbar-container::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  pointer-events: none;
-
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
-}
-
-.navbar-scrolled .navbar-container {
-  background-color: var(--nv-pill-bg-scrolled);
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-
-  box-shadow:
-    0 14px 34px -12px rgba(5, 22, 13, 0.5),
-    0 2px 8px rgba(5, 22, 13, 0.18);
-}
-
-
-/* =========================================================
-   NAVBAR INNER CONTENT ROW
-========================================================= */
-
-.navbar-inner {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: clamp(8px, 1.2vw, 18px);
-
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 68px;
-
-  margin-inline: auto;
-  padding: 10px clamp(14px, 2vw, 28px);
-
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-
-/* =========================================================
-   NANDI SEEDS LOGO  (white chip, works with any logo colour)
-========================================================= */
-
-.navbar-logo {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
-
-  margin-right: var(--nv-logo-gap);
-  padding: 6px 16px;
-
-  border-radius: 999px;
-  background: #fff;
-
-  text-decoration: none;
-  line-height: 0;
-
-  transition: transform 0.25s ease;
-}
-
-.navbar-logo:hover {
-  transform: translateY(-1px);
-}
-
-.navbar-logo img {
+.fm-nandi-logo-mask {
   display: block;
-
-  width: clamp(88px, 8.2vw, 120px);
-  max-width: 100%;
-  height: auto;
-  max-height: 38px;
-
-  object-fit: contain;
-  object-position: center;
+  width: clamp(58px, 4.4vw, 72px);
+  aspect-ratio: 380 / 352;
+  background-color: currentColor;
+  -webkit-mask-image: url("/images/logo/nandi-seeds-logo-transparent.png");
+  mask-image: url("/images/logo/nandi-seeds-logo-transparent.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.35s ease;
 }
 
+.fm-header--olive .fm-nandi-logo-mask {
+  background-color: #1f6b35;
+}
 
-/* =========================================================
-   DESKTOP NAVIGATION
-========================================================= */
-
-.navbar-menu {
-  display: flex;
+/* Right: SEEDS · BIOLOGICAL · CONTACT US */
+.fm-header__right {
+  justify-self: end;
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-
-  flex: 1 1 auto;
-  min-width: 0;
-
-  gap: clamp(0px, 0.2vw, 3px);
+  gap: clamp(14px, 1.8vw, 28px);
 }
 
-.navbar-menu-head,
-.navbar-menu-foot {
-  display: none;
+.fm-header__quick-link {
+  padding: 6px 0;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 0.86vw, 0.95rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.82;
+  transition: opacity 0.25s ease;
 }
 
-.nav-link {
+.fm-header__quick-link:hover {
+  opacity: 1;
+}
+
+.fm-header__contact {
   position: relative;
-
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 1 auto;
-  min-width: 0;
-
-  padding: 9px clamp(9px, 1vw, 16px);
-
-  border-radius: 999px;
-
-  color: var(--nv-text);
-
-  font-size: clamp(0.8rem, 0.55vw + 0.45rem, 0.92rem);
-  font-weight: 600;
-  line-height: 1.3;
-
-  white-space: nowrap;
-  text-decoration: none;
-
-  transition:
-    color 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
+  flex-direction: column;
+  padding: 6px 0;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 0.88vw, 0.96rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.nav-link::after {
-  display: none;
-}
-
-.nav-link:hover {
-  background: var(--nv-hover-bg);
-  color: #fff;
-}
-
-.nav-link-active,
-.nav-link-active:hover {
-  background: var(--nv-active-bg);
-  color: var(--nv-active-text);
-
-  box-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.2),
-    inset 0 -1px 0 rgba(20, 71, 43, 0.08);
-}
-
-
-/* =========================================================
-   RIGHT SIDE ACTIONS
-========================================================= */
-
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-
-  flex: 0 0 auto;
-  min-width: 0;
-
-  gap: clamp(8px, 1vw, 12px);
-}
-
-
-/* =========================================================
-   BIOSTADT LOGO  (white chip, original image - no distortion)
-========================================================= */
-
-.navbar-biostand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 1 auto;
-
-  width: clamp(112px, 10vw, 150px);
-  min-width: 0;
-  max-width: 100%;
-  height: auto;
-
-  margin: 0;
-  padding: 5px 12px;
-  
-
-  overflow: hidden;
-
-  border-radius: 999px;
- 
-
-  line-height: 0;
-  text-decoration: none;
-
-  transition: transform 0.25s ease;
-}
-
-.navbar-biostand img {
+.fm-header__underline {
   display: block;
-
   width: 100%;
-  max-width: 100%;
-  height: auto;
-  max-height: 34px;
- 
-  margin: 0;
-  padding: 0;
-
-  object-fit: contain;
-  object-position: center;
-
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  height: 1px;
+  margin-top: 3px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.navbar-biostand:hover {
-  transform: translateY(-1px);
+.fm-header__contact:hover .fm-header__underline {
+  transform: scaleX(0.35);
+  transform-origin: left center;
 }
-
 
 /* =========================================================
-   CONTACT / CTA BUTTON  (glowing green pill)
+   SLIDE-OUT HALF-SCREEN EDITORIAL DRAWER (#404F1D)
 ========================================================= */
 
-.nav-contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 auto;
-  min-width: max-content;
-
-  margin-left: clamp(4px, 0.7vw, 12px);
-  padding: 10px clamp(16px, 1.5vw, 24px);
-
-  border: 0;
-  border-radius: 999px;
-
-  background: linear-gradient(
-    135deg,
-    var(--nv-cta-1) 0%,
-    var(--nv-cta-2) 58%,
-    var(--nv-cta-3) 100%
-  );
-  color: #fff;
-
-  font-size: 0.88rem;
-  font-weight: 700;
-  line-height: 1.3;
-
-  white-space: nowrap;
-  text-align: center;
-  text-decoration: none;
-
-  box-shadow:
-    0 6px 20px -4px var(--nv-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    filter 0.25s ease;
-}
-
-.nav-contact:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-
-  box-shadow:
-    0 10px 26px -4px rgba(53, 184, 115, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-}
-
-.nav-contact:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.nav-contact-active {
-  background: linear-gradient(135deg, var(--nv-cta-2) 0%, var(--nv-cta-3) 100%);
-
-  box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.4),
-    0 6px 20px -4px var(--nv-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-
-/* =========================================================
-   MOBILE MENU BUTTON
-========================================================= */
-
-.mobile-menu-button {
-  display: none;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 42px;
-
-  width: 42px;
-  height: 42px;
-
-  padding: 0;
-
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-
-  font-size: 1.25rem;
-  line-height: 1;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.mobile-menu-button:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.mobile-menu-button:active {
-  transform: scale(0.95);
-}
-
-.menu-button-active,
-.menu-button-active:hover {
-  border-color: #fff;
-  background: #fff;
-  color: var(--nv-green-800);
-}
-
-
-/* =========================================================
-   MOBILE OVERLAY
-========================================================= */
-
-.navbar-overlay {
+.fm-drawer-backdrop {
   position: fixed;
   inset: 0;
-
-  z-index: 1100;
-
-  display: block;
-
-  width: 100%;
-  height: 100%;
-  padding: 0;
-
-  border: 0;
-
-  background: rgba(8, 30, 18, 0.55);
-
+  z-index: 1250;
+  background: rgba(10, 13, 10, 0.36);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
-  cursor: pointer;
-
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
-.overlay-visible {
+.fm-drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-
-/* =========================================================
-   DESKTOP ONLY  (1101px and above)
-========================================================= */
-
-@media (min-width: 1101px) {
-
-  /* Divider between logo and links */
-  .navbar-logo::after {
-    content: "";
-
-    position: absolute;
-    top: 50%;
-    right: calc(var(--nv-logo-gap) / -2);
-
-    width: 1px;
-    height: 24px;
-
-    background: var(--nv-divider);
-    transform: translateY(-50%);
-  }
-
-  /* Links sit on the left next to the logo; CTA + Biostadt pushed to the right corner */
-  .navbar-menu > .nav-contact {
-    margin-left: auto;
-  }
-}
-
-
-/* =========================================================
-   TABLET + MOBILE DRAWER
-   1100px AND BELOW
-========================================================= */
-
-@media (max-width: 1100px) {
-
-  .navbar-container {
-    padding: 0;
-  }
-
-  .navbar-inner {
-    min-height: 62px;
-    padding: 8px clamp(12px, 2.4vw, 24px);
-  }
-
-  .navbar-logo {
-    margin-right: 0;
-  }
-
-  .navbar-logo img {
-    width: 112px;
-  }
-
-  .navbar-actions {
-    margin-left: auto;
-  }
-
-  /* Hamburger */
-
-  .mobile-menu-button {
-    display: inline-flex;
-  }
-
-  /* Utility bar */
-
-  .navbar-utility-inner > .utility-address {
-    display: none;
-  }
-
-  .utility-right {
-    justify-content: center;
-    width: 100%;
-    gap: clamp(12px, 3vw, 24px);
-  }
-
-  /* Drawer */
-
-  .navbar-menu {
-    position: fixed;
-
-    top: 0;
-    right: 0;
-
-    z-index: 1300;
-
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-
-    width: min(380px, 90vw);
-    max-width: 100%;
-
-    height: 100vh;
-    height: 100dvh;
-
-    min-height: 0;
-
-    gap: 5px;
-
-    padding: 24px 22px 28px;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-
-    background: var(--nv-drawer-bg);
-
-    box-shadow: -8px 0 35px rgba(0, 0, 0, 0.18);
-
-    transform: translate3d(105%, 0, 0);
-    visibility: hidden;
-    pointer-events: none;
-
-    transition:
-      transform 0.35s ease,
-      visibility 0s linear 0.35s;
-  }
-
-  .navbar-menu.menu-open {
-    transform: translate3d(0, 0, 0);
-    visibility: visible;
-    pointer-events: auto;
-
-    transition:
-      transform 0.35s ease,
-      visibility 0s;
-  }
-
-  /* Drawer header */
-
-  .navbar-menu-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    flex: 0 0 auto;
-
-    gap: 12px;
-    min-width: 0;
-
-    padding-bottom: 17px;
-    margin-bottom: 8px;
-
-    border-bottom: 1px solid var(--nv-line);
-  }
-
-  .navbar-menu-head span {
-    min-width: 0;
-
-    color: var(--nv-green-700);
-
-    font-size: 0.8rem;
-    font-weight: 800;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-  }
-
-  .navbar-menu-head img {
-    display: block;
-
-    width: min(150px, 70%);
-    max-width: 100%;
-    height: auto;
-    max-height: 65px;
-
-    object-fit: contain;
-    object-position: left center;
-  }
-
-  /* Drawer close button */
-
-  .menu-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 40px;
-
-    width: 40px;
-    height: 40px;
-
-    padding: 0;
-
-    border: 0;
-    border-radius: 50%;
-
-    background: var(--nv-soft);
-    color: var(--nv-ink);
-
-    font-size: 1.25rem;
-
-    cursor: pointer;
-
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
-  }
-
-  .menu-close:hover {
-    background: var(--nv-green-50);
-    color: var(--nv-green-800);
-  }
-
-  /* Drawer links */
-
-  .navbar-menu .nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-
-    flex: 0 0 auto;
-
-    width: 100%;
-    min-height: 48px;
-
-    padding: 13px 14px;
-
-    border-radius: 12px;
-
-    background: transparent;
-    color: var(--nv-ink-soft);
-
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.35;
-
-    white-space: normal;
-    text-align: left;
-  }
-
-  .navbar-menu .nav-link:hover {
-    background: var(--nv-green-50);
-    color: var(--nv-green-800);
-  }
-
-  .navbar-menu .nav-link-active,
-  .navbar-menu .nav-link-active:hover {
-    background: var(--nv-green-100);
-    color: var(--nv-green-800);
-    box-shadow: none;
-  }
-
-  /* Drawer contact button */
-
-  .navbar-menu .nav-contact {
-    display: flex;
-
-    width: 100%;
-    min-width: 0;
-    min-height: 50px;
-
-    margin: 13px 0 0;
-    padding: 13px 18px;
-
-    text-align: center;
-  }
-
-  /* Drawer footer */
-
-  .navbar-menu-foot {
-    display: flex;
-    flex-direction: column;
-
-    gap: 13px;
-
-    margin-top: auto;
-    padding-top: 20px;
-
-    border-top: 1px solid var(--nv-line);
-  }
-
-  .navbar-menu-foot a {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-
-    width: 100%;
-    max-width: 100%;
-
-    color: var(--nv-green-800);
-
-    font-size: clamp(0.76rem, 3.2vw, 0.9rem);
-    font-weight: 600;
-    line-height: 1.5;
-
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .navbar-menu-foot a svg {
-    flex: 0 0 auto;
-  }
-}
-
-
-/* =========================================================
-   TABLET
-   769px - 1100px
-========================================================= */
-
-@media (min-width: 769px) and (max-width: 1100px) {
-
-  .navbar-biostand {
-    width: 145px;
-  }
-
-  .navbar-actions {
-    gap: 12px;
-  }
-
-  .navbar-menu {
-    width: min(390px, 75vw);
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-   561px - 768px
-========================================================= */
-
-@media (max-width: 768px) {
-
-  .navbar-utility {
-    font-size: 0.72rem;
-  }
-
-  .navbar-utility-inner {
-    min-height: 34px;
-    padding-inline: 14px;
-  }
-
-  .utility-right {
-    gap: 12px;
-    overflow: hidden;
-  }
-
-  .utility-right .utility-item {
-    flex: 0 1 auto;
-
-    max-width: 48%;
-    min-width: 0;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .navbar-container {
-    padding: 0;
-  }
-
-  .navbar-inner {
-    min-height: 58px;
-    gap: 8px;
-    padding: 8px 14px;
-  }
-
-  .navbar-logo {
-    padding: 5px 14px;
-  }
-
-  .navbar-logo img {
-    width: 96px;
-    max-height: 34px;
-  }
-
-  .navbar-actions {
-    gap: 8px;
-  }
-
-  .navbar-biostand {
-    width: 118px;
-    padding: 5px 11px;
-  }
-
-  .navbar-biostand img {
-    max-height: 30px;
-  }
-
-  .mobile-menu-button {
-    width: 40px;
-    height: 40px;
-    flex-basis: 40px;
-  }
-
-  .navbar-menu {
-    width: min(360px, 84vw);
-    padding: 22px 19px 26px;
-  }
-
-  .navbar-menu .nav-link {
-    min-height: 47px;
-    padding: 12px 13px;
-  }
-}
-
-
-/* =========================================================
-   SMALL MOBILE
-   381px - 560px
-========================================================= */
-
-@media (max-width: 560px) {
-
-  .navbar-utility-inner {
-    min-height: 32px;
-    padding-inline: 10px;
-  }
-
-  .utility-right {
-    gap: 9px;
-    font-size: 0.68rem;
-  }
-
-  .navbar-container {
-    padding: 0;
-  }
-
-  .navbar-inner {
-    min-height: 56px;
-    gap: 6px;
-    padding: 7px 12px;
-  }
-
-  .navbar-logo {
-    padding: 5px 12px;
-  }
-
-  .navbar-logo img {
-    width: 84px;
-    max-height: 32px;
-  }
-
-  .navbar-actions {
-    gap: 6px;
-  }
-
-  .navbar-biostand {
-    width: 104px;
-    padding: 4px 10px;
-  }
-
-  .navbar-biostand img {
-    max-height: 28px;
-  }
-
-  .mobile-menu-button {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
-    font-size: 1.15rem;
-  }
-
-  .navbar-menu {
-    width: min(350px, 86vw);
-    padding: 20px 17px 24px;
-  }
-
-  .navbar-menu-head {
-    padding-bottom: 14px;
-    margin-bottom: 7px;
-  }
-
-  .navbar-menu .nav-link {
-    min-height: 46px;
-    padding: 12px;
-    font-size: 0.96rem;
-  }
-
-  .navbar-menu .nav-contact {
-    min-height: 48px;
-    margin-top: 11px;
-  }
-
-  .navbar-menu-foot {
-    padding-top: 16px;
-  }
-}
-
-
-/* =========================================================
-   VERY SMALL MOBILE
-   380px AND BELOW
-========================================================= */
-
-@media (max-width: 380px) {
-
-  .navbar-container {
-    padding: 0;
-  }
-
-  .navbar-inner {
-    min-height: 54px;
-    gap: 5px;
-    padding: 6px 10px;
-  }
-
-  .navbar-logo {
-    padding: 4px 10px;
-  }
-
-  .navbar-logo img {
-    width: 72px;
-    max-height: 30px;
-  }
-
-  .navbar-actions {
-    gap: 5px;
-  }
-
-  .navbar-biostand {
-    width: 92px;
-    padding: 4px 9px;
-  }
-
-  .navbar-biostand img {
-    max-height: 26px;
-  }
-
-  .mobile-menu-button {
-    width: 36px;
-    height: 36px;
-    flex-basis: 36px;
-    font-size: 1.1rem;
-  }
-
-  .navbar-menu {
-    width: 88vw;
-    max-width: 360px;
-    padding: 19px 15px 22px;
-  }
-
-  .navbar-menu .nav-link {
-    min-height: 44px;
-    font-size: 0.94rem;
-  }
-}
-
-
-/* =========================================================
-   EXTRA SMALL MOBILE
-   320px AND BELOW
-========================================================= */
-
-@media (max-width: 320px) {
-
-  .navbar-container {
-    padding: 0;
-  }
-
-  .navbar-inner {
-    min-height: 50px;
-    gap: 4px;
-    padding: 5px 8px;
-  }
-
-  .navbar-logo {
-    padding: 4px 8px;
-  }
-
-  .navbar-logo img {
-    width: 62px;
-    max-height: 28px;
-  }
-
-  .navbar-biostand {
-    width: 80px;
-    padding: 3px 8px;
-  }
-
-  .navbar-biostand img {
-    max-height: 24px;
-  }
-
-  .navbar-actions {
-    gap: 4px;
-  }
-
-  .mobile-menu-button {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
-    font-size: 1rem;
-  }
-
-  .navbar-menu {
-    width: 90vw;
-    padding-inline: 12px;
-  }
-}
-
-
-/* =========================================================
-   LANDSCAPE MOBILE
-========================================================= */
-
-@media (max-width: 1100px) and (orientation: landscape) {
-
-  .navbar-menu {
-    padding-top: 14px;
-    padding-bottom: 17px;
-  }
-
-  .navbar-menu-head {
-    padding-bottom: 10px;
-    margin-bottom: 5px;
-  }
-
-  .navbar-menu .nav-link {
-    min-height: 39px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .navbar-menu .nav-contact {
-    min-height: 42px;
-    margin-top: 8px;
-    padding-block: 9px;
-  }
-
-  .navbar-menu-foot {
-    padding-top: 11px;
-  }
-}
-
-
-/* =========================================================
-   TOUCH DEVICES  (no sticky hover states)
-========================================================= */
-
-@media (hover: none) and (pointer: coarse) {
-
-  .nav-link:not(.nav-link-active):hover {
-    background: transparent;
-    color: var(--nv-text);
-  }
-
-  .nav-contact:hover {
-    transform: none;
-    filter: none;
-  }
-
-  .navbar-logo:hover,
-  .navbar-biostand:hover {
-    transform: none;
-  }
-
-  .mobile-menu-button:not(.menu-button-active):hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-
-  .menu-close:hover {
-    background: var(--nv-soft);
-    color: var(--nv-ink);
-  }
-}
-
-@media (max-width: 1100px) and (hover: none) and (pointer: coarse) {
-
-  .navbar-menu .nav-link:not(.nav-link-active):hover {
-    background: transparent;
-    color: var(--nv-ink-soft);
-  }
-}
-
-
-/* =========================================================
-   ACCESSIBILITY - KEYBOARD FOCUS
-========================================================= */
-
-.navbar a:focus-visible,
-.navbar button:focus-visible {
-  outline: 2px solid #35b873;
-  outline-offset: 3px;
-}
-
-.navbar-inner a:focus-visible,
-.navbar-inner button:focus-visible {
-  box-shadow: 0 0 0 4px rgba(53, 184, 115, 0.28);
-}
-
-
-/* =========================================================
-   BODY SCROLL LOCK
-========================================================= */
-
-body.menu-is-open {
+.fm-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1300;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  width: min(840px, 100vw);
+  height: 100dvh;
+  background: var(--fm-main-green, #404f1d);
+  color: var(--fm-beige, #f4ede6);
+  transform: translate3d(-102%, 0, 0);
+  transition:
+    transform 0.58s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.5s ease;
   overflow: hidden;
 }
 
+.fm-drawer.is-open {
+  transform: translate3d(0, 0, 0);
+}
 
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
+/* Biological Hover Easter Egg (Terracotta Soil Shift) */
+.fm-drawer--terracotta {
+  background: #5b2c1a;
+}
 
-@media (prefers-reduced-motion: reduce) {
+.fm-drawer__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 12px;
+  border-right: 1px solid rgba(244, 237, 230, 0.16);
+}
 
-  .navbar *,
-  .navbar *::before,
-  .navbar *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+.fm-drawer__close {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--fm-beige, #f4ede6);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.fm-drawer__close:hover svg {
+  transform: rotate(90deg);
+}
+
+.fm-drawer__rail-year {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: rgba(244, 237, 230, 0.5);
+}
+
+.fm-drawer__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vh, 48px) clamp(24px, 4vw, 56px);
+  overflow-y: auto;
+}
+
+.fm-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.8vh, 10px);
+}
+
+.fm-drawer__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 4px;
+  color: var(--fm-beige, #f4ede6);
+  transition:
+    opacity 0.35s ease,
+    transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fm-drawer__nav.has-hover .fm-drawer__link:not(.is-hovered) {
+  opacity: 0.22;
+}
+
+.fm-drawer__arrow {
+  position: absolute;
+  left: -38px;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 300;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.42s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fm-drawer__link.is-hovered {
+  transform: translate3d(36px, 0, 0);
+}
+
+.fm-drawer__link.is-hovered .fm-drawer__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fm-drawer__title {
+  font-size: clamp(1.85rem, 3.1vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.fm-drawer__link.is-current .fm-drawer__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.fm-drawer__meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 230, 0.62);
+  text-align: right;
+}
+
+/* Drawer Footer */
+.fm-drawer__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid rgba(244, 237, 230, 0.16);
+}
+
+.fm-drawer__contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fm-drawer__foot-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 237, 230, 0.52);
+}
+
+.fm-drawer__contact-col a {
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+.fm-drawer__right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.fm-drawer__logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  background: var(--fm-beige, #f4ede6);
+}
+
+.fm-drawer__logos img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.fm-drawer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+}
+
+.fm-drawer__socials a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .fm-header__quick-link {
+    display: none;
   }
-}
 
-
-/* =========================================================
-   HORIZONTAL OVERFLOW PROTECTION
-========================================================= */
-
-.navbar,
-.navbar-container,
-.navbar-inner,
-.navbar-utility,
-.navbar-utility-inner,
-.navbar-actions {
-  max-width: 100%;
-}
-
-.navbar .navbar-inner {
-  max-width: 100%;
-}
-
-
-/* =========================================================
-   SAFE AREA SUPPORT  (notched phones)
-========================================================= */
-
-@supports (padding: env(safe-area-inset-left)) {
-
-  .navbar-inner {
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
+  .fm-drawer {
+    grid-template-columns: 64px minmax(0, 1fr);
   }
 
-  .navbar-menu {
-    padding-left: max(17px, env(safe-area-inset-left));
-    padding-right: max(17px, env(safe-area-inset-right));
+  .fm-drawer__meta {
+    display: none;
+  }
+
+  .fm-drawer__right-col {
+    align-items: flex-start;
   }
 }

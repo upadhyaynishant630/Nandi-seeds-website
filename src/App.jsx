@@ -5,7 +5,6 @@ import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
 import FloatingSocial from "./component/FloatingSocial";
 import ScrollToTop from "./component/ScrollToTop";
-import ScrollAnimator from "./component/ScrollAnimator";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -20,6 +19,7 @@ import { getProductBySlug } from "./data/products";
 import { BIOLOGICAL_LABEL } from "./data/siteData";
 
 import "./App.css";
+import "./styles/editorial.css";
 
 function LegacyProductsRedirect() {
   const location = useLocation();
@@ -65,7 +65,6 @@ function App() {
       ================================================= */}
 
       <ScrollToTop />
-      <ScrollAnimator />
 
       {/* =================================================
           HEADER

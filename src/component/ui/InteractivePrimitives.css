@@ -1,0 +1,159 @@
+/* =========================================================
+   FARM MINERALS EDITORIAL UI PRIMITIVES
+========================================================= */
+
+/* 1. BOTANICAL CROSS */
+.fm-botanical-cross {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. RANDOM-ORDER WORD REVEAL */
+.fm-split-word {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--word-delay, 0ms);
+  will-change: opacity;
+}
+
+.fm-split-root.is-revealed .fm-split-word {
+  opacity: 1;
+}
+
+/* 3. DOT-FRAMED RECTANGULAR BUTTON */
+.fm-dot-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.86em 1.05em;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 0.86vw, 0.96rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.fm-dot-btn__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4.5px;
+  transition:
+    transform 0.38s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.fm-dot-btn:hover .fm-dot-btn__bg {
+  transform: scale(1.03);
+}
+
+.fm-dot-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.68em;
+}
+
+.fm-dot-btn__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fm-dot-btn:hover .fm-dot-btn__dot:first-child {
+  transform: translateX(2px) scale(1.18);
+}
+
+.fm-dot-btn:hover .fm-dot-btn__dot:last-child {
+  transform: translateX(-2px) scale(1.18);
+}
+
+/* Variant: Outlined Warm Cream (on dark / photo sections) */
+.fm-dot-btn--white {
+  color: var(--fm-beige, #f4ede6);
+}
+
+.fm-dot-btn--white .fm-dot-btn__bg {
+  border: 1.5px solid rgba(244, 237, 230, 0.86);
+  background: transparent;
+}
+
+.fm-dot-btn--white:hover {
+  color: var(--fm-main-green, #404f1d);
+}
+
+.fm-dot-btn--white:hover .fm-dot-btn__bg {
+  background: var(--fm-beige, #f4ede6);
+  border-color: var(--fm-beige, #f4ede6);
+}
+
+/* Variant: Outlined Olive (on #F4EDE6 warm linen sections) */
+.fm-dot-btn--green {
+  color: var(--fm-main-green, #404f1d);
+}
+
+.fm-dot-btn--green .fm-dot-btn__bg {
+  border: 1.5px solid var(--fm-heading-olive, #636f3d);
+  background: transparent;
+}
+
+.fm-dot-btn--green:hover {
+  color: var(--fm-beige, #f4ede6);
+}
+
+.fm-dot-btn--green:hover .fm-dot-btn__bg {
+  background: var(--fm-main-green, #404f1d);
+  border-color: var(--fm-main-green, #404f1d);
+}
+
+/* Variant: Solid White (on macro crop photo & moss pre-footer CTA) */
+.fm-dot-btn--filled-white {
+  color: var(--fm-main-green, #404f1d);
+}
+
+.fm-dot-btn--filled-white .fm-dot-btn__bg {
+  border: 1.5px solid #ffffff;
+  background: #ffffff;
+}
+
+.fm-dot-btn--filled-white:hover .fm-dot-btn__bg {
+  background: var(--fm-beige, #f4ede6);
+  border-color: var(--fm-beige, #f4ede6);
+}
+
+/* 4. ANIMATED HAIRLINE DIVIDER */
+.fm-draw-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--fm-rule, rgba(78, 85, 56, 0.24));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fm-draw-line.is-drawn {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-split-word {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .fm-draw-line {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}

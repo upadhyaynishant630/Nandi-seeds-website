@@ -1,226 +1,123 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiSearch, FiSliders } from "react-icons/fi";
 
 import PageHero from "../component/PageHero";
+import PageCta from "../component/PageCta";
+import ProductCard from "../component/ProductCard";
+import { DotButton } from "../component/ui/InteractivePrimitives";
 import { PRODUCTS } from "../data/products";
 import { BIOLOGICAL_LABEL } from "../data/siteData";
-import { getProductCardSpecs } from "../utils/productCardSpecs";
-
-import "./Products.css";
-
-const BIOLOGY_CATEGORY = BIOLOGICAL_LABEL;
 
 function Products({ isBiological = false }) {
   const [query, setQuery] = useState("");
   const activeHeading = isBiological ? BIOLOGICAL_LABEL : "Seeds";
-  const catalogueProducts = useMemo(
+
+  const catalogue = useMemo(
     () =>
-      isBiological
-        ? PRODUCTS.filter((product) => product.category === BIOLOGY_CATEGORY)
-        : PRODUCTS.filter((product) => product.category !== BIOLOGY_CATEGORY),
+      PRODUCTS.filter((p) =>
+        isBiological
+          ? p.category === BIOLOGICAL_LABEL
+          : p.category !== BIOLOGICAL_LABEL,
+      ),
     [isBiological],
   );
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${activeHeading} | Nandi Seeds`;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [activeHeading]);
-
-  const filteredProducts = useMemo(() => {
+  const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
+    if (!term) return catalogue;
 
-    return catalogueProducts.filter((product) => {
-      const searchableSpecs = Object.values(product.specs ?? {}).join(" ");
-      const searchableHighlights = Array.isArray(product.highlights)
-        ? product.highlights.join(" ")
-        : "";
-
-      const searchableText = [
-        product.name,
-        product.crop,
-        product.category,
-        product.short,
-        product.description,
-        searchableSpecs,
-        searchableHighlights,
+    return catalogue.filter((p) =>
+      [
+        p.name,
+        p.crop,
+        p.category,
+        p.short,
+        p.description,
+        Object.values(p.specs ?? {}).join(" "),
+        Array.isArray(p.highlights) ? p.highlights.join(" ") : "",
       ]
         .filter(Boolean)
         .join(" ")
-        .toLowerCase();
-
-      return !term || searchableText.includes(term);
-    });
-  }, [catalogueProducts, query]);
-
-  const clearFilters = () => {
-    setQuery("");
-  };
+        .toLowerCase()
+        .includes(term),
+    );
+  }, [catalogue, query]);
 
   return (
-    <div className="products-page">
+    <div className="ed-page" key={isBiological ? "bio" : "seeds"}>
       <PageHero
-        title={isBiological ? BIOLOGICAL_LABEL : "Explore our seed varieties"}
+        title={isBiological ? "Biological hybrid maize" : "Pearl millet seeds"}
         subtitle={
           isBiological
-            ? `Browse the Nandi Seeds ${BIOLOGICAL_LABEL} catalogue and compare the variety-wise characteristics supplied for each product.`
-            : "Browse the Nandi Seeds catalogue and compare the variety-wise characteristics supplied for each product."
+            ? "Browse the Nandi Seeds Biological catalogue and compare variety-wise characteristics."
+            : "Browse the Nandi Seeds catalogue and compare variety-wise characteristics."
         }
         breadcrumb={activeHeading}
       />
 
-      {/* SEARCH + CATEGORY FILTER */}
-      <section className="products-filter" aria-label="Product filters">
-        <div className="container">
-          <div className="products-filter-inner">
-            <label className="products-search">
-              <FiSearch aria-hidden="true" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search products or characteristics..."
-                aria-label="Search products or characteristics"
-              />
-            </label>
+      <section className="ed-filter" data-nav-theme="light">
+        <div className="ed-filter__inner">
+          <label className="ed-search">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search varieties or characteristics"
+              aria-label="Search varieties or characteristics"
+            />
+          </label>
 
-            <span className="products-count" aria-live="polite">
-              <FiSliders aria-hidden="true" />
-              {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
-            </span>
+          <div className="ed-tabs" aria-label="Catalogue">
+            <Link to="/seeds" className={!isBiological ? "is-active" : ""}>
+              Pearl Millet
+            </Link>
+            <Link to="/biological" className={isBiological ? "is-active" : ""}>
+              Biological
+            </Link>
           </div>
+
+          <span className="ed-count" aria-live="polite">
+            {filtered.length} of {catalogue.length} varieties
+          </span>
         </div>
       </section>
 
-      {/* COMPLETE PRODUCT CATALOGUE */}
-      <section className="section-tight products-list">
-        <div className="container">
-          <div className="products-results-heading">
-            <div>
-              <span className="products-eyebrow">NANDI SEEDS CATALOGUE</span>
-              <h2>{activeHeading}</h2>
-            </div>
-            <p>Showing {filteredProducts.length} of {catalogueProducts.length} products</p>
-          </div>
-
-          {filteredProducts.length === 0 ? (
-            <div className="products-empty">
-              <h3>
-                {query.trim()
-                  ? isBiological
-                    ? `No ${BIOLOGICAL_LABEL} products match your search`
-                    : "No products matched your search"
-                  : `No products listed in ${activeHeading} yet`}
-              </h3>
-              <p>
-                {query.trim()
-                  ? isBiological
-                    ? `Product details will be added when the ${BIOLOGICAL_LABEL} range is ready.`
-                    : "Try a different product name or characteristic, or clear the filters to view the complete available catalogue."
-                  : isBiological
-                    ? `Product details will be added when the ${BIOLOGICAL_LABEL} range is ready.`
-                    : "Products for this category will be added soon. View the complete available catalogue or contact our team for details."}
+      <section className="ed-section" data-nav-theme="light">
+        <div className="ed-container">
+          {filtered.length === 0 ? (
+            <div className="ed-empty">
+              <h3>No varieties found</h3>
+              <p className="ed-caps">
+                {catalogue.length === 0
+                  ? "Products for this range will be added soon."
+                  : "Try a different name or characteristic."}
               </p>
-              {isBiological && !query.trim() ? (
-                <Link className="btn btn-outline" to="/contact">
-                  Contact Our Team
-                </Link>
+              {catalogue.length === 0 ? (
+                <DotButton to="/contact" variant="green">
+                  CONTACT OUR TEAM
+                </DotButton>
               ) : (
-                <button type="button" className="btn btn-outline" onClick={clearFilters}>
-                  {query.trim() ? "Clear Filters" : "View All Products"}
-                </button>
+                <DotButton onClick={() => setQuery("")} variant="green">
+                  CLEAR SEARCH
+                </DotButton>
               )}
             </div>
           ) : (
-            <ul className="grid grid-3 products-grid">
-              {filteredProducts.map((product) => {
-                const cardSpecs = getProductCardSpecs(product);
-
-                return (
-                  <li key={product.slug} className="card card-hover products-card">
-                    <Link to={`/${isBiological ? "biological" : "seeds"}/${product.slug}`}>
-                      <div className="products-card-media">
-                        {product.image ? (
-                          <img
-                            src={product.image}
-                            alt={product.imageAlt || `${product.name} ${product.crop} seed packshot`}
-                            loading="lazy"
-                            decoding="async"
-                            onError={(event) => {
-                              event.currentTarget.style.display = "none";
-                              const fallback = event.currentTarget.nextElementSibling;
-                              if (fallback) fallback.style.display = "flex";
-                            }}
-                          />
-                        ) : null}
-                        <span
-                          className="products-card-fallback"
-                          style={{ display: product.image ? "none" : "flex" }}
-                        >
-                          {product.name}
-                          <small>Packshot unavailable</small>
-                        </span>
-
-                        {product.badge ? (
-                          <span className="badge badge-gold products-card-badge">
-                            {product.badge}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div className="products-card-body">
-                        <span className="products-card-category">
-                          {product.category} · {product.crop}
-                        </span>
-                        <h3>{product.name}</h3>
-                        {cardSpecs.length > 0 ? (
-                          <ul className="products-card-specs">
-                            {cardSpecs.map((spec) => (
-                              <li key={spec.label}>
-                                <span>{spec.label}</span>
-                                <strong>{spec.value}</strong>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : null}
-                        <span className="products-card-link">
-                          View product details
-                          <FiArrowRight aria-hidden="true" />
-                        </span>
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="ed-card-grid">
+              {filtered.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
           )}
         </div>
       </section>
 
-      {/* CALL TO ACTION */}
-      <section className="cta-band">
-        <div className="container cta-band-inner">
-          <div>
-            <h2>Need help choosing a variety?</h2>
-            <p>
-              Contact the Nandi Seeds team for more information about the
-              varieties in the current catalogue.
-            </p>
-          </div>
-          <div className="cta-band-actions">
-            <Link className="btn btn-gold" to="/contact">
-              Contact Our Team
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-            <Link className="btn btn-ghost-light" to="/agri-solutions">
-              Explore Agri Solutions
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageCta
+        title="Need help choosing a variety?"
+        text="Share your district, soil and sowing window. Our agronomists will recommend the right hybrid."
+        primary={{ to: "/contact", label: "GET A RECOMMENDATION" }}
+        secondary={{ to: "/agri-solutions", label: "AGRI SOLUTIONS" }}
+      />
     </div>
   );
 }

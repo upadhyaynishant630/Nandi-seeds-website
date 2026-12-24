@@ -1,397 +1,244 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import {
-  FiActivity,
-  FiArrowLeft,
-  FiArrowRight,
-  FiCalendar,
-  FiCheck,
-  FiChevronLeft,
-  FiChevronRight,
-  FiInfo,
-  FiLayers,
-  FiPhone,
-  FiSun,
-  FiTrendingUp,
-} from "react-icons/fi";
-
-
 import PageHero from "../component/PageHero";
+import PageCta from "../component/PageCta";
+import ProductCard from "../component/ProductCard";
+import {
+  BotanicalCross,
+  DotButton,
+  SplitWords,
+} from "../component/ui/InteractivePrimitives";
 import { getProductBySlug, PRODUCTS } from "../data/products";
 import { BIOLOGICAL_LABEL, SITE } from "../data/siteData";
 
-import "./ProductDetail.css";
-
-const SPEC_META = {
-  maturity: { label: "Maturity", Icon: FiCalendar },
-  maturityNote: { label: "Maturity characteristic", Icon: FiInfo },
-  expectedYield: { label: "Expected yield", Icon: FiTrendingUp },
-  plantHeight: { label: "Plant height", Icon: FiLayers },
-  plantType: { label: "Plant characteristics", Icon: FiLayers },
-  panicle: { label: "Panicle", Icon: FiActivity },
-  panicleLength: { label: "Panicle length", Icon: FiLayers },
-  growthHabit: { label: "Growth habit", Icon: FiActivity },
-  tolerance: { label: "Resistance / tolerance", Icon: FiCheck },
-  season: { label: "Season", Icon: FiSun },
+const SPEC_LABELS = {
+  maturity: "Maturity",
+  maturityNote: "Maturity class",
+  expectedYield: "Expected yield",
+  plantHeight: "Plant height",
+  plantType: "Plant characteristics",
+  panicle: "Panicle",
+  panicleLength: "Panicle length",
+  growthHabit: "Growth habit",
+  tolerance: "Tolerance",
+  season: "Season",
+  grainType: "Grain type",
+  grainColor: "Grain colour",
 };
 
-function formatSpecLabel(key) {
-  return key
-    .replace(/([A-Z])/g, " $1")
-    .replace(/^./, (character) => character.toUpperCase());
+function formatLabel(key) {
+  return (
+    SPEC_LABELS[key] ||
+    key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase())
+  );
+}
+
+function ProductView({ product }) {
+  const [active, setActive] = useState(0);
+
+  const images = [
+    ...(product.image ? [product.image] : []),
+    ...(Array.isArray(product.carouselImages) ? product.carouselImages : []),
+  ].filter((src, i, arr) => arr.indexOf(src) === i);
+
+  const isBio = product.category === BIOLOGICAL_LABEL;
+  const basePath = isBio ? "/biological" : "/seeds";
+  const specs = Object.entries(product.specs ?? {}).filter(
+    ([, v]) => v !== undefined && v !== null && v !== "",
+  );
+  // Only show highlights that add something the specs table doesn't already say.
+  const specValues = specs.map(([, v]) => String(v).toLowerCase());
+  const highlights = (Array.isArray(product.highlights) ? product.highlights : [])
+    .filter((h) => {
+      const text = h.toLowerCase();
+      if (text.includes("packshot")) return false;
+      return !specValues.some((v) => text.includes(v) || v.includes(text));
+    });
+  const showDescription = specs.length === 0 && Boolean(product.description);
+  const phoneHref = SITE?.phone
+    ? `tel:${String(SITE.phone).replace(/[^\d+]/g, "")}`
+    : null;
+
+  const others = [
+    ...PRODUCTS.filter(
+      (p) => p.slug !== product.slug && p.category === product.category,
+    ),
+    ...PRODUCTS.filter(
+      (p) => p.slug !== product.slug && p.category !== product.category,
+    ),
+  ].slice(0, 4);
+
+  const go = (index) => setActive((index + images.length) % images.length);
+
+  return (
+    <div className="ed-page">
+      <section className="ed-pd" data-nav-theme="light">
+        {/* Sage showcase stage */}
+        <div className="ed-pd__stage">
+          <span className="ed-pd__tag">
+            {product.crop} · {product.category}
+          </span>
+
+          <div className="ed-pd__visual">
+            {images[active] ? (
+              <img
+                key={images[active]}
+                src={images[active]}
+                alt={
+                  active === 0
+                    ? product.imageAlt || `${product.name} seed packshot`
+                    : `${product.name} showcase ${active + 1}`
+                }
+              />
+            ) : (
+              <span className="ed-caps ed-caps--beige">Packshot unavailable</span>
+            )}
+          </div>
+
+          {images.length > 1 && (
+            <div className="ed-pd__thumbs">
+              <button
+                type="button"
+                className="ed-pd__arrow"
+                onClick={() => go(active - 1)}
+                aria-label="Previous image"
+              >
+                ←
+              </button>
+              {images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  className={i === active ? "is-active" : ""}
+                  onClick={() => setActive(i)}
+                  aria-label={`Show image ${i + 1}`}
+                >
+                  <img src={src} alt="" loading="lazy" />
+                </button>
+              ))}
+              <button
+                type="button"
+                className="ed-pd__arrow"
+                onClick={() => go(active + 1)}
+                aria-label="Next image"
+              >
+                →
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Info */}
+        <div className="ed-pd__info">
+          <div className="ed-crumbs" style={{ color: "rgba(64,79,29,.65)" }}>
+            <Link to="/">Home</Link>
+            <span>/</span>
+            <Link to={basePath}>{isBio ? "Biological" : "Seeds"}</Link>
+            <span>/ {product.name}</span>
+          </div>
+
+          <span className="ed-pd__crop">{product.crop}</span>
+          <SplitWords as="h1" className="ed-pd__name" text={product.name} />
+
+          {showDescription && (
+            <p className="ed-caps ed-pd__desc">{product.description}</p>
+          )}
+
+          {specs.length > 0 && (
+            <dl className="ed-specs">
+              {specs.map(([key, value]) => (
+                <div key={key}>
+                  <dt>{formatLabel(key)}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {highlights.length > 0 && (
+            <ul className="ed-points">
+              {highlights.slice(0, 5).map((point) => (
+                <li key={point} className="ed-caps">
+                  <BotanicalCross size={13} />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="ed-actions">
+            <DotButton
+              to={`/contact?product=${encodeURIComponent(product.name)}`}
+              variant="green"
+            >
+              ENQUIRE ABOUT THIS VARIETY
+            </DotButton>
+            {phoneHref && (
+              <DotButton href={phoneHref} variant="green">
+                CALL SALES
+              </DotButton>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="ed-section ed-section--rule" data-nav-theme="light">
+        <div className="ed-container">
+          <div className="ed-head">
+            <div>
+              <span className="ed-eyebrow">More from Nandi Seeds</span>
+              <SplitWords
+                as="h2"
+                className="ed-h2"
+                text="Explore other varieties."
+              />
+            </div>
+            <DotButton to={basePath} variant="green">
+              VIEW FULL CATALOGUE
+            </DotButton>
+          </div>
+
+          <div className="ed-card-grid">
+            {others.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PageCta
+        title={`Interested in ${product.name}?`}
+        text={`Talk to the Nandi Seeds team about this ${product.crop} variety or find your nearest dealer.`}
+        primary={{ to: "/contact", label: "ENQUIRE NOW" }}
+        secondary={{ to: "/dealers", label: "FIND A DEALER" }}
+      />
+    </div>
+  );
 }
 
 function ProductDetail() {
   const { slug } = useParams();
   const product = getProductBySlug(slug);
-  const productBasePath =
-    product?.category === BIOLOGICAL_LABEL ? "/biological" : "/seeds";
-  const carouselRef = useRef(null);
-  const specStripRef = useRef(null);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(true);
-  const [canScrollSpecPrev, setCanScrollSpecPrev] = useState(false);
-  const [canScrollSpecNext, setCanScrollSpecNext] = useState(true);
-  const [activeImage, setActiveImage] = useState(0);
-
-  const galleryImages = [
-    ...(product?.image ? [product.image] : []),
-    ...(Array.isArray(product?.carouselImages) ? product.carouselImages : []),
-  ].filter((src, index, images) => images.indexOf(src) === index);
-
-  // Show every other currently listed product below the selected variety.
-  const otherProducts = PRODUCTS.filter((item) => item.slug !== slug);
-
-  const showImage = (index) => {
-    setActiveImage((index + galleryImages.length) % galleryImages.length);
-  };
-
-  const updateCarouselButtons = useCallback(() => {
-    const track = carouselRef.current;
-    if (!track) return;
-    setCanScrollPrev(track.scrollLeft > 4);
-    setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 4);
-  }, []);
-
-  const updateSpecButtons = useCallback(() => {
-    const strip = specStripRef.current;
-    if (!strip) return;
-    setCanScrollSpecPrev(strip.scrollLeft > 4);
-    setCanScrollSpecNext(strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
-  }, []);
-
-  useEffect(() => {
-    setActiveImage(0);
-    const track = carouselRef.current;
-    if (track) {
-      track.scrollTo({ left: 0, behavior: "auto" });
-    }
-    const strip = specStripRef.current;
-    if (strip) {
-      strip.scrollTo({ left: 0, behavior: "auto" });
-    }
-    updateCarouselButtons();
-    updateSpecButtons();
-    const handleResize = () => {
-      updateCarouselButtons();
-      updateSpecButtons();
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [slug, updateCarouselButtons, updateSpecButtons]);
-
-  const scrollSpecStrip = (direction) => {
-    const strip = specStripRef.current;
-    if (!strip) return;
-    const firstItem = strip.querySelector(".product-spec-overlay-item");
-    const step = firstItem
-      ? firstItem.getBoundingClientRect().width + 20
-      : strip.clientWidth * 0.7;
-    strip.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
-
-  const scrollCarousel = (direction) => {
-    const track = carouselRef.current;
-    if (!track) return;
-    const firstCard = track.querySelector(".product-related-card");
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : track.clientWidth * 0.75;
-    track.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
 
   if (!product) {
     return (
-      <div className="product-detail-page">
+      <div className="ed-page">
         <PageHero
-          eyebrow="Not Found"
           title="This variety is not in our catalogue"
-          subtitle="The link may be outdated or the variety may no longer be listed. Browse the current catalogue to view available seed varieties."
+          subtitle="The link may be outdated or the variety may no longer be listed."
           breadcrumb="Seeds"
         />
-        <section className="section-tight">
-          <div className="container product-missing">
-            <Link className="btn btn-primary" to={productBasePath}>
-              <FiArrowLeft aria-hidden="true" />
-              Back to Catalogue
-            </Link>
-          </div>
+        <section className="ed-section" data-nav-theme="light">
+          <DotButton to="/seeds" variant="green">
+            BACK TO CATALOGUE
+          </DotButton>
         </section>
       </div>
     );
   }
 
-  const specRows = Object.entries(product.specs ?? {})
-    .filter(([, value]) => value !== undefined && value !== null && value !== "")
-    .map(([key, value]) => {
-      const metadata = SPEC_META[key] ?? { label: formatSpecLabel(key), Icon: FiInfo };
-      return {
-        key,
-        label: metadata.label,
-        value,
-        Icon: metadata.Icon,
-      };
-    });
-
-  const highlights = Array.isArray(product.highlights) ? product.highlights : [];
-  const phoneNumber = SITE?.phone;
-  const phoneHref = phoneNumber
-    ? `tel:${String(phoneNumber).replace(/[^\d+]/g, "")}`
-    : null;
-
-  return (
-    <div className="product-detail-page">
-      {/* UNIFIED PRODUCT IMAGE + DETAILS CARD */}
-      <section className="section product-detail-feature">
-        <div className="container">
-          <div className="product-unified-card">
-            <div className="product-unified-media">
-              {galleryImages.length > 0 ? (
-                <div
-                  className="product-gallery"
-                  role="region"
-                  aria-roledescription="carousel"
-                  aria-label={`${product.name} image carousel`}
-                >
-                  <div className="product-gallery-stage">
-                    {galleryImages.map((src, index) => (
-                      <div
-                        key={src}
-                        className={`product-gallery-slide ${
-                          index === activeImage ? "product-gallery-slide-active" : ""
-                        }`}
-                        aria-hidden={index !== activeImage}
-                      >
-                        <img
-                          src={src}
-                          alt={
-                            src === product.image
-                              ? product.imageAlt || `${product.name} ${product.crop} seed packshot`
-                              : `${product.name} product showcase image ${index + 1}`
-                          }
-                          className="product-gallery-image"
-                          loading={index === 0 ? "eager" : "lazy"}
-                          fetchPriority={index === 0 ? "high" : undefined}
-                          decoding="async"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {galleryImages.length > 1 ? (
-                    <div className="product-gallery-controls">
-                      <button
-                        type="button"
-                        className="product-gallery-nav product-gallery-nav-prev"
-                        onClick={() => showImage(activeImage - 1)}
-                        aria-label="Previous product image"
-                      >
-                        <FiChevronLeft aria-hidden="true" />
-                      </button>
-                      <div className="product-gallery-dots" role="tablist" aria-label="Product image selector">
-                        {galleryImages.map((src, index) => (
-                          <button
-                            key={src}
-                            type="button"
-                            role="tab"
-                            aria-selected={index === activeImage}
-                            aria-label={`Go to product image ${index + 1}`}
-                            className={`product-gallery-dot ${
-                              index === activeImage ? "product-gallery-dot-active" : ""
-                            }`}
-                            onClick={() => showImage(index)}
-                          />
-                        ))}
-                      </div>
-                      <button
-                        type="button"
-                        className="product-gallery-nav product-gallery-nav-next"
-                        onClick={() => showImage(activeImage + 1)}
-                        aria-label="Next product image"
-                      >
-                        <FiChevronRight aria-hidden="true" />
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-              ) : (
-                <div
-                  className="product-placeholder"
-                  role="img"
-                  aria-label={`${product.name} product image unavailable`}
-                >
-                  <span>{product.name}</span>
-                  <small>Packshot unavailable</small>
-                </div>
-              )}
-              {product.badge ? (
-                <span className="badge badge-gold product-badge">{product.badge}</span>
-              ) : null}
-            </div>
-
-            <div className="product-unified-info">
-              <span className="product-crop">{product.crop} · {product.category}</span>
-              <h1 className="product-name">{product.name}</h1>
-
-              {highlights.length > 0 ? (
-                <>
-                  <h2 className="product-subheading">Key characteristics</h2>
-                  <ul className="tick-list product-highlights">
-                    {highlights.map((point) => (
-                      <li key={point}>
-                        <FiCheck aria-hidden="true" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-
-              <div className="product-actions">
-                <Link
-                  className="btn btn-primary"
-                  to={`/contact?product=${encodeURIComponent(product.name)}`}
-                >
-                  Enquire About This Variety
-                  <FiArrowRight aria-hidden="true" />
-                </Link>
-                {phoneHref ? (
-                  <a className="btn btn-outline" href={phoneHref}>
-                    <FiPhone aria-hidden="true" />
-                    Call Sales
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      
-
-      {/* ALL OTHER AVAILABLE PRODUCTS */}
-      {otherProducts.length > 0 ? (
-        <section className="section product-all-varieties-section">
-          <div className="container">
-            <div className="product-more-header">
-              <div className="product-more-title">
-                <span className="product-spec-eyebrow">MORE FROM NANDI SEEDS</span>
-                <h2>Explore all other varieties</h2>
-                <p>Browse the rest of the products currently listed in our catalogue.</p>
-              </div>
-
-              <div className="product-carousel-controls" aria-label="Scroll other varieties">
-                <button
-                  type="button"
-                  className="product-carousel-btn"
-                  onClick={() => scrollCarousel(-1)}
-                  disabled={!canScrollPrev}
-                  aria-label="Previous varieties"
-                >
-                  <FiChevronLeft aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="product-carousel-btn"
-                  onClick={() => scrollCarousel(1)}
-                  disabled={!canScrollNext}
-                  aria-label="Next varieties"
-                >
-                  <FiChevronRight aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="product-carousel-viewport">
-              <ul
-                ref={carouselRef}
-                className="product-related-track"
-                onScroll={updateCarouselButtons}
-              >
-                {otherProducts.map((item) => (
-                  <li key={item.slug} className="product-related-card">
-                    <Link
-                      to={`/${item.category === BIOLOGICAL_LABEL ? "biological" : "seeds"}/${item.slug}`}
-                      className="product-related-card-link"
-                    >
-                      <div className="product-related-media">
-                        {item.image ? (
-                          <img
-                            src={item.image}
-                            alt={item.imageAlt || `${item.name} ${item.crop} seed packshot`}
-                            loading="lazy"
-                            decoding="async"
-                            onError={(event) => {
-                              event.currentTarget.style.display = "none";
-                              const fallback = event.currentTarget.nextElementSibling;
-                              if (fallback) fallback.style.display = "flex";
-                            }}
-                          />
-                        ) : null}
-                        <span
-                          className="product-related-image-fallback"
-                          style={{ display: item.image ? "none" : "flex" }}
-                        >
-                          {item.name}
-                        </span>
-                      </div>
-                      <div className="product-related-content">
-                        <h3>{item.name}</h3>
-                        <span className="product-related-link">
-                          View details
-                          <FiArrowRight aria-hidden="true" />
-                        </span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* CALL TO ACTION */}
-      <section className="cta-band">
-        <div className="container cta-band-inner">
-          <div>
-            <h2>Interested in {product.name}?</h2>
-            <p>
-              Contact the Nandi Seeds team for further information about this
-              {` ${product.crop}`} variety.
-            </p>
-          </div>
-          <div className="cta-band-actions">
-            <Link className="btn btn-gold" to="/contact">
-              Enquire Now
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-            <Link className="btn btn-ghost-light" to="/dealers">
-              Find a Dealer
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <ProductView key={product.slug} product={product} />;
 }
 
 export default ProductDetail;

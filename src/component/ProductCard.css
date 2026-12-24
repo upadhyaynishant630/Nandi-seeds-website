@@ -1,0 +1,156 @@
+/* Shared sage product card (Home + Seeds + Biological + Product Detail) */
+
+.fm-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  border-radius: 7.4px;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(244, 237, 230, 0.16) 0%, transparent 62%),
+    var(--fm-sage, #7c914d);
+  color: #ffffff;
+  transition: background-color 0.35s ease;
+  will-change: transform;
+}
+
+.fm-product-card:hover {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(244, 237, 230, 0.2) 0%, transparent 64%),
+    #6f8342;
+}
+
+.fm-product-card__stage {
+  position: relative;
+  height: 146px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.fm-product-card__packshot {
+  position: absolute;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 174px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fm-product-card:hover .fm-product-card__packshot {
+  transform: translateX(-50%) translateY(-8px) scale(1.04);
+}
+
+.fm-product-card__packshot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 20px rgba(28, 36, 12, 0.3));
+}
+
+.fm-product-card__arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  background: rgba(244, 237, 230, 0.16);
+  color: var(--fm-beige, #f4ede6);
+  font-size: 0.88rem;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+.fm-product-card:hover .fm-product-card__arrow {
+  background: var(--fm-beige, #f4ede6);
+  color: var(--fm-main-green, #404f1d);
+}
+
+.fm-product-card__copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.fm-product-card__crop {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  color: rgba(244, 237, 230, 0.82);
+}
+
+.fm-product-card__copy h3 {
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.38rem, 1.55vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.fm-product-card__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(244, 237, 230, 0.24);
+  border-bottom: 1px solid rgba(244, 237, 230, 0.24);
+}
+
+.fm-product-card__metrics dt {
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 237, 230, 0.68);
+}
+
+.fm-product-card__metrics dd {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.fm-product-card__trait {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  color: rgba(244, 237, 230, 0.88);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fm-product-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--fm-beige, #f4ede6);
+}
+
+.fm-product-card__cta i {
+  font-style: normal;
+  transition: transform 0.28s ease;
+}
+
+.fm-product-card:hover .fm-product-card__cta i {
+  transform: translateX(4px);
+}

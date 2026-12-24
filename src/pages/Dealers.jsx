@@ -1,27 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  FiSend,
-  FiCheckCircle,
-  FiAlertCircle,
-  FiTruck,
-  FiTrendingUp,
-  FiHeadphones,
-  FiTag,
-  FiArrowRight,
-} from "react-icons/fi";
+import { FiAlertCircle, FiCheckCircle } from "react-icons/fi";
 
 import PageHero from "../component/PageHero";
+import PageCta from "../component/PageCta";
+import {
+  BotanicalCross,
+  SplitWords,
+} from "../component/ui/InteractivePrimitives";
 import { STATS, SITE } from "../data/siteData";
 import { submitEnquiry, validateEnquiry } from "../utils/submitEnquiry";
-
-import "./Dealers.css";
-
-/* =========================================================
-   Dealers
-   Partnership pitch plus a dealer application form. The form
-   posts to the same backend endpoint with formType "dealer".
-========================================================= */
 
 const INITIAL_FORM = {
   formType: "dealer",
@@ -42,82 +29,81 @@ const VOLUME_OPTIONS = [
   "Above 10 tonnes",
 ];
 
-const PARTNER_BENEFITS = [
+const BENEFITS = [
   {
-    icon: FiTag,
-    title: "Protected Territory",
-    text: "Defined district or taluka rights so your investment in the brand is not undercut by parallel supply.",
+    title: "Protected territory",
+    text: "Defined district or taluka rights so your investment in the brand is not undercut.",
   },
   {
-    icon: FiTrendingUp,
-    title: "Healthy Margins",
-    text: "Uniform slab-based pricing across the network, with volume incentives settled at the end of each season.",
+    title: "Healthy margins",
+    text: "Uniform slab-based pricing across the network, with volume incentives settled each season.",
   },
   {
-    icon: FiTruck,
-    title: "Reliable Supply",
-    text: "Season-wise stock planning and dispatch from our facility, with priority allocation for registered dealers.",
+    title: "Reliable supply",
+    text: "Season-wise stock planning and dispatch, with priority allocation for registered dealers.",
   },
   {
-    icon: FiHeadphones,
-    title: "Marketing & Training",
-    text: "Branding kits, demo plot support, farmer meet sponsorship and product training for your counter staff.",
+    title: "Marketing & training",
+    text: "Branding kits, demo plot support, farmer meets and product training for your staff.",
   },
 ];
 
-const LEAD_FIELDS = ["fullName", "phone", "email", "businessName"];
+const LOOK_FOR = [
+  "An existing fertiliser, pesticide or farm-input counter with a farmer customer base",
+  "Valid GST registration and a bank account in the business name",
+  "Storage space that keeps seed dry, ventilated and off the floor",
+  "Willingness to run demo plots and farmer meets each season",
+];
+
+const REQUIRED = ["fullName", "phone", "email", "businessName"];
+
+function Field({ label, error, children }) {
+  return (
+    <label className="form-field">
+      <span>
+        {label} <em>*</em>
+      </span>
+      {children}
+      {error ? <small className="form-error">{error}</small> : null}
+    </label>
+  );
+}
 
 function Dealers() {
-  const [formValues, setFormValues] = useState(INITIAL_FORM);
+  const [values, setValues] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
 
-  /* =====================================================
-     FIELD CHANGE
-  ===================================================== */
-
-  const updateField = (event) => {
-    const { name, value } = event.target;
-
-    setFormValues((previous) => ({ ...previous, [name]: value }));
-
-    setErrors((previous) => {
-      if (!previous[name]) {
-        return previous;
-      }
-
-      const next = { ...previous };
+  const update = (e) => {
+    const { name, value } = e.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => {
+      if (!prev[name]) return prev;
+      const next = { ...prev };
       delete next[name];
       return next;
     });
   };
 
-  /* =====================================================
-     SUBMIT
-  ===================================================== */
+  const submit = async (e) => {
+    e.preventDefault();
+    const found = validateEnquiry(values);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    const validationErrors = validateEnquiry(formValues);
-
-    LEAD_FIELDS.forEach((field) => {
-      if (!formValues[field] || formValues[field].trim().length < 2) {
-        validationErrors[field] = "This field is required.";
+    REQUIRED.forEach((f) => {
+      if (!values[f] || values[f].trim().length < 2) {
+        found[f] = "This field is required.";
       }
     });
-
-    if (!formValues.district || formValues.district.trim().length < 2) {
-      validationErrors.district = "Please enter your district.";
+    if (!values.district || values.district.trim().length < 2) {
+      found.district = "Please enter your district.";
+    }
+    if (!values.state || values.state.trim().length < 2) {
+      found.state = "Please enter your state.";
     }
 
-    if (!formValues.state || formValues.state.trim().length < 2) {
-      validationErrors.state = "Please enter your state.";
-    }
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (Object.keys(found).length > 0) {
+      setErrors(found);
       setStatus("error");
       setFeedback("Please complete the highlighted fields and try again.");
       return;
@@ -125,325 +111,173 @@ function Dealers() {
 
     setStatus("loading");
     setFeedback("");
-
     try {
-      const result = await submitEnquiry(formValues);
-
+      const result = await submitEnquiry(values);
       setStatus("success");
       setFeedback(result.message);
-      setFormValues(INITIAL_FORM);
+      setValues(INITIAL_FORM);
       setErrors({});
-    } catch (error) {
+    } catch (err) {
       setStatus("error");
-      setFeedback(error.message);
+      setFeedback(err.message);
     }
   };
 
   return (
-    <div className="dealers-page">
+    <div className="ed-page">
       <PageHero
-      
-        title="Sell seed with a brand that stands behind it"
+        title={"Sell seed with a brand\nthat stands behind it."}
         subtitle="We are expanding our authorised dealer network across India. If you already serve farmers in your district, we would like to work with you."
         breadcrumb="Dealers"
       />
 
-      {/* =================================================
-          PARTNER BENEFITS
-      ================================================= */}
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-           
-            <h2>What you get as an authorised dealer</h2>
-            <p>
-              Our network runs on trust both ways: you get protected
-              territory and reliable supply, and we get a partner who
-              represents the brand honestly.
-            </p>
-          </div>
-
-          <ul className="grid grid-4 dealers-benefits">
-            {PARTNER_BENEFITS.map((benefit) => {
-              const Icon = benefit.icon;
-
-              return (
-                <li key={benefit.title} className="card card-hover dealers-benefit">
-                  <span className="dealers-benefit-icon">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-      {/* =================================================
-          NETWORK BAND
-      ================================================= */}
-
-      <section className="dealers-network">
-        <div className="container dealers-network-grid">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="dealers-network-stat">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
+      <section className="ed-section" data-nav-theme="light">
+        <div className="ed-container">
+          <div className="ed-head">
+            <div>
+              <span className="ed-eyebrow">Authorised dealer benefits</span>
+              <SplitWords
+                as="h2"
+                className="ed-h2"
+                text={"What you get as\na Nandi dealer."}
+              />
             </div>
-          ))}
+          </div>
+          <div className="ed-benefits">
+            {BENEFITS.map((b) => (
+              <div key={b.title} className="ed-benefit">
+                <BotanicalCross size={20} />
+                <h3>{b.title}</h3>
+                <p className="ed-caps">{b.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* =================================================
-          APPLICATION FORM
-      ================================================= */}
+      <section className="ed-section ed-section--moss" data-nav-theme="dark">
+        <div className="ed-container">
+          <div className="ed-stats">
+            {STATS.map((s) => (
+              <div key={s.label} className="ed-stat">
+                <strong>
+                  {s.value}
+                  {s.suffix}
+                </strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="section">
-        <div className="container dealers-apply">
-          <div className="dealers-form-wrap">
-            <h2>Apply for a dealership</h2>
+      <section className="ed-formgrid" data-nav-theme="light" id="apply">
+        <div className="ed-formwrap">
+          <span className="ed-eyebrow">Apply for a dealership</span>
+          <SplitWords
+            as="h2"
+            className="ed-h2"
+            text={"Start your\napplication."}
+          />
+          <p className="ed-caps" style={{ marginTop: 16, maxWidth: 480 }}>
+            Our regional manager reviews every application and responds within
+            three working days.
+          </p>
 
-            <p className="dealers-subtext">
-              Our regional manager reviews every application and responds
-              within three working days.
+          {status === "success" && (
+            <p className="contact-alert contact-alert-success" role="status">
+              <FiCheckCircle aria-hidden="true" />
+              {feedback}
             </p>
+          )}
+          {status === "error" && feedback && (
+            <p className="contact-alert contact-alert-error" role="alert">
+              <FiAlertCircle aria-hidden="true" />
+              {feedback}
+            </p>
+          )}
 
-            {status === "success" ? (
-              <p className="contact-alert contact-alert-success" role="status">
-                <FiCheckCircle aria-hidden="true" />
-                {feedback}
-              </p>
-            ) : null}
+          <form className="ed-form" onSubmit={submit} noValidate>
+            <div className="form-row">
+              <Field label="Full name" error={errors.fullName}>
+                <input type="text" name="fullName" value={values.fullName} onChange={update} placeholder="Your name" autoComplete="name" />
+              </Field>
+              <Field label="Business / shop name" error={errors.businessName}>
+                <input type="text" name="businessName" value={values.businessName} onChange={update} placeholder="Agro agency name" autoComplete="organization" />
+              </Field>
+            </div>
+            <div className="form-row">
+              <Field label="Phone" error={errors.phone}>
+                <input type="tel" name="phone" value={values.phone} onChange={update} placeholder="+91 9833358337" autoComplete="tel" />
+              </Field>
+              <Field label="Email" error={errors.email}>
+                <input type="email" name="email" value={values.email} onChange={update} placeholder="you@example.com" autoComplete="email" />
+              </Field>
+            </div>
+            <div className="form-row">
+              <Field label="District" error={errors.district}>
+                <input type="text" name="district" value={values.district} onChange={update} placeholder="Your district" />
+              </Field>
+              <Field label="State" error={errors.state}>
+                <input type="text" name="state" value={values.state} onChange={update} placeholder="Your state" autoComplete="address-level1" />
+              </Field>
+            </div>
 
-            {status === "error" && feedback ? (
-              <p className="contact-alert contact-alert-error" role="alert">
-                <FiAlertCircle aria-hidden="true" />
-                {feedback}
-              </p>
-            ) : null}
+            <label className="form-field">
+              <span>Expected monthly volume</span>
+              <select name="monthlyVolume" value={values.monthlyVolume} onChange={update}>
+                {VOLUME_OPTIONS.map((o) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-            <form className="dealers-form" onSubmit={handleSubmit} noValidate>
-              <div className="form-row">
-                <label className="form-field">
-                  <span>
-                    Full Name <em>*</em>
-                  </span>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={formValues.fullName}
-                    onChange={updateField}
-                    placeholder="Your name"
-                    autoComplete="name"
-                  />
-                  {errors.fullName ? (
-                    <small className="form-error">{errors.fullName}</small>
-                  ) : null}
-                </label>
+            <Field label="Tell us about your business" error={errors.message}>
+              <textarea name="message" rows="4" value={values.message} onChange={update} placeholder="Years in the trade, crops you supply, farmers you serve." />
+            </Field>
 
-                <label className="form-field">
-                  <span>
-                    Business / Shop Name <em>*</em>
-                  </span>
-                  <input
-                    type="text"
-                    name="businessName"
-                    value={formValues.businessName}
-                    onChange={updateField}
-                    placeholder="Agro agency name"
-                    autoComplete="organization"
-                  />
-                  {errors.businessName ? (
-                    <small className="form-error">{errors.businessName}</small>
-                  ) : null}
-                </label>
-              </div>
-
-              <div className="form-row">
-                <label className="form-field">
-                  <span>
-                    Phone <em>*</em>
-                  </span>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formValues.phone}
-                    onChange={updateField}
-                    placeholder="+91 9833358337"
-                    autoComplete="tel"
-                  />
-                  {errors.phone ? (
-                    <small className="form-error">{errors.phone}</small>
-                  ) : null}
-                </label>
-
-                <label className="form-field">
-                  <span>
-                    Email <em>*</em>
-                  </span>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formValues.email}
-                    onChange={updateField}
-                    placeholder="you@example.com"
-                    autoComplete="email"
-                  />
-                  {errors.email ? (
-                    <small className="form-error">{errors.email}</small>
-                  ) : null}
-                </label>
-              </div>
-
-              <div className="form-row">
-                <label className="form-field">
-                  <span>
-                    District <em>*</em>
-                  </span>
-                  <input
-                    type="text"
-                    name="district"
-                    value={formValues.district}
-                    onChange={updateField}
-                    placeholder="Your district"
-                  />
-                  {errors.district ? (
-                    <small className="form-error">{errors.district}</small>
-                  ) : null}
-                </label>
-
-                <label className="form-field">
-                  <span>
-                    State <em>*</em>
-                  </span>
-                  <input
-                    type="text"
-                    name="state"
-                    value={formValues.state}
-                    onChange={updateField}
-                    placeholder="Your state"
-                    autoComplete="address-level1"
-                  />
-                  {errors.state ? (
-                    <small className="form-error">{errors.state}</small>
-                  ) : null}
-                </label>
-              </div>
-
-              <label className="form-field">
-                <span>Expected Monthly Volume</span>
-                <select
-                  name="monthlyVolume"
-                  value={formValues.monthlyVolume}
-                  onChange={updateField}
-                >
-                  {VOLUME_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="form-field">
-                <span>
-                  Tell Us About Your Business <em>*</em>
+            <button
+              type="submit"
+              className="fm-dot-btn fm-dot-btn--green ed-submit"
+              disabled={status === "loading"}
+            >
+              <span className="fm-dot-btn__bg" aria-hidden="true" />
+              <span className="fm-dot-btn__content">
+                <span className="fm-dot-btn__dot" aria-hidden="true" />
+                <span className="fm-dot-btn__label">
+                  {status === "loading" ? "SUBMITTING..." : "SUBMIT APPLICATION"}
                 </span>
-                <textarea
-                  name="message"
-                  rows="5"
-                  value={formValues.message}
-                  onChange={updateField}
-                  placeholder="Years in the trade, crops you already supply, farmers you serve and any brands you stock."
-                />
-                {errors.message ? (
-                  <small className="form-error">{errors.message}</small>
-                ) : null}
-              </label>
-
-              <button
-                type="submit"
-                className="btn btn-primary btn-block"
-                disabled={status === "loading"}
-              >
-                <FiSend aria-hidden="true" />
-                {status === "loading" ? "Submitting..." : "Submit Application"}
-              </button>
-            </form>
-          </div>
-
-          {/* =================================================
-              REQUIREMENTS SIDE PANEL
-          ================================================= */}
-
-          <aside className="dealers-side">
-            <div className="card dealers-side-card">
-              <h3>What we look for</h3>
-
-              <ul className="dealers-side-list">
-                <li>
-                  <FiCheckCircle aria-hidden="true" />
-                  An existing fertiliser, pesticide or farm-input counter
-                  with a farmer customer base
-                </li>
-                <li>
-                  <FiCheckCircle aria-hidden="true" />
-                  Valid GST registration and a bank account in the business
-                  name
-                </li>
-                <li>
-                  <FiCheckCircle aria-hidden="true" />
-                  Storage space that keeps seed dry, ventilated and off the
-                  floor
-                </li>
-                <li>
-                  <FiCheckCircle aria-hidden="true" />
-                  Willingness to run demo plots and farmer meets each season
-                </li>
-              </ul>
-            </div>
-
-            <div className="dealers-contact-note">
-              <strong>Prefer to talk first?</strong>
-              <p>
-                Call our dealer desk on{" "}
-                <a href={`tel:${SITE.phone}`}>{SITE.phone}</a> or write to{" "}
-                <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>.
-                We can share the current open territories in your state.
-              </p>
-            </div>
-          </aside>
+                <span className="fm-dot-btn__dot" aria-hidden="true" />
+              </span>
+            </button>
+          </form>
         </div>
+
+        <aside className="ed-aside" data-nav-theme="dark">
+          <h3>What we look for</h3>
+          <ul>
+            {LOOK_FOR.map((item) => (
+              <li key={item} className="ed-aside__row">
+                <p className="ed-caps ed-caps--beige">{item}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="ed-aside__row">
+            <small>Prefer to talk first?</small>
+            <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>
+            <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a>
+          </div>
+        </aside>
       </section>
 
-      {/* =================================================
-          CALL TO ACTION
-      ================================================= */}
-
-      <section className="cta-band">
-        <div className="container cta-band-inner">
-          <div>
-            <h2>See what you would be selling</h2>
-            <p>
-              Review our full variety list with germination and maturity
-              data before you take on a territory.
-            </p>
-          </div>
-
-          <div className="cta-band-actions">
-            <Link className="btn btn-gold" to="/seeds">
-              View Seed Range
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-
-            <Link className="btn btn-ghost-light" to="/agri-solutions">
-              Dealer Support Services
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageCta
+        title="See what you would be selling."
+        text="Review the full variety list with maturity and yield data before you take on a territory."
+        primary={{ to: "/seeds", label: "VIEW SEED RANGE" }}
+        secondary={{ to: "/agri-solutions", label: "DEALER SUPPORT" }}
+      />
     </div>
   );
 }

@@ -1,821 +1,623 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-  FiArrowLeft,
-  FiArrowRight,
-  FiCheck,
-  FiChevronLeft,
-  FiChevronRight,
-  FiPhone,
-  FiShield,
-} from "react-icons/fi";
-
-import {
+  BIOLOGICAL_LABEL,
+  CERTIFICATIONS,
+  PROCESS_STEPS,
+  SERVICES,
   SITE,
   STATS,
-  VALUES,
-  SERVICES,
-  PROCESS_STEPS,
   TESTIMONIALS,
-  BIOLOGICAL_LABEL,
 } from "../data/siteData";
 import { PRODUCTS } from "../data/products";
-import { resolveIcon } from "../data/icons";
 
+import {
+  BotanicalCross,
+  DotButton,
+  DrawLine,
+  SplitWords,
+} from "../component/ui/InteractivePrimitives";
+
+import "../component/ProductCard.css";
 import "./Home.css";
 
-const HERO_SLIDES = [
-  {
-    src: "/images/hero/hero-field.jpg",
-    alt: "Healthy crop standing in a Nandi Seeds trial field",
-  },
-  {
-    src: "/images/gallery/field-demo.jpg",
-    alt: "Nandi Seeds field demonstration",
-  },
-  {
-    src: "/images/gallery/harvest-visit.jpg",
-    alt: "Nandi Seeds harvest field visit",
-  },
-  {
-    src: "/images/gallery/grower-meet.jpg",
-    alt: "Nandi Seeds meeting with growers",
-  },
-];
-
-
 /* =========================================================
-   ANIMATED STAT COUNTER
-   Counts up when the stat enters the viewport.
+   HOME — CONCISE 6-CHAPTER NANDI SEEDS MONOGRAPH
+   Farm Minerals (#F4EDE6 / #404F1D / #636F3D / #7C914D / #596A33)
+   editorial aesthetic grounded 100% in Nandi Seeds' real data.
 ========================================================= */
 
-function CountUp({ value, suffix = "", duration = 1800 }) {
-  const [count, setCount] = useState(0);
-  const counterRef = useRef(null);
-
-  useEffect(() => {
-    const element = counterRef.current;
-
-    if (!element) return undefined;
-
-    let animationFrameId = null;
-    let observer;
-
-    const startCounting = () => {
-      const prefersReducedMotion =
-        window.matchMedia?.(
-          "(prefers-reduced-motion: reduce)"
-        )?.matches ?? false;
-
-      // Accessibility: show final value without animation.
-      if (prefersReducedMotion) {
-        setCount(value);
-        return;
-      }
-
-      const startTime = performance.now();
-
-      const updateCount = (currentTime) => {
-        const elapsed = currentTime - startTime;
-
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Smooth ease-out animation.
-        const easedProgress =
-          1 - Math.pow(1 - progress, 3);
-
-        const currentValue = Math.round(
-          value * easedProgress
-        );
-
-        setCount(currentValue);
-
-        if (progress < 1) {
-          animationFrameId =
-            requestAnimationFrame(updateCount);
-        } else {
-          setCount(value);
-        }
-      };
-
-      animationFrameId =
-        requestAnimationFrame(updateCount);
-    };
-
-    // Fallback for browsers without IntersectionObserver.
-    if (!("IntersectionObserver" in window)) {
-      startCounting();
-    } else {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            startCounting();
-          }
-        },
-        {
-          threshold: 0.35,
-        }
-      );
-
-      observer.observe(element);
-    }
-
-    return () => {
-      observer?.disconnect();
-
-      if (animationFrameId !== null) {
-        cancelAnimationFrame(animationFrameId);
-      }
-    };
-  }, [value, duration]);
-
-  const formattedValue = new Intl.NumberFormat("en-IN")
-    .format(count);
-
-  const finalValue = new Intl.NumberFormat("en-IN")
-    .format(value);
-
-  return (
-    <strong
-      ref={counterRef}
-      aria-label={`${finalValue}${suffix}`}
-      aria-live="off"
-    >
-      {formattedValue}{suffix}
-    </strong>
-  );
-}
-
-function HomeFeaturedProductCard({ product, isDuplicate = false }) {
-  return (
-    <li className="card card-hover home-product">
-      <Link
-        to={`/seeds/${product.slug}`}
-        tabIndex={isDuplicate ? -1 : undefined}
-      >
-        <div className="home-product-media">
-          {product.image && (
-            <img
-              src={product.image}
-              alt={
-                product.imageAlt ||
-                `${product.name} ${product.crop || "seed"} packshot`
-              }
-              loading="lazy"
-              decoding="async"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
-          )}
-        </div>
-
-        <div className="home-product-body">
-          <h3>{product.name}</h3>
-        </div>
-      </Link>
-    </li>
-  );
-}
-
-
-/* =========================================================
-   Home
-========================================================= */
+const PAGE_SIZE = 4;
 
 function Home() {
-  const featuredProducts = PRODUCTS.filter(
-    (product) => product.category !== BIOLOGICAL_LABEL,
-  );
-  const previewServices = SERVICES.slice(0, 3);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [carouselHovered, setCarouselHovered] = useState(false);
-  const [carouselFocused, setCarouselFocused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const pointerStart = useRef(null);
-  const carouselPaused = carouselHovered || carouselFocused;
-  const videoRef = useRef(null);
-  const featuredTrackRef = useRef(null);
-  const [canScrollFeaturedPrev, setCanScrollFeaturedPrev] = useState(false);
-  const [canScrollFeaturedNext, setCanScrollFeaturedNext] = useState(true);
+  const [heroOffset, setHeroOffset] = useState(0);
+  const [productTab, setProductTab] = useState("seeds"); // "seeds" | "biological"
+  const [pageIdx, setPageIdx] = useState(0);
+  const [productStagger, setProductStagger] = useState(1);
+  const [activeService, setActiveService] = useState(0);
 
-  const updateFeaturedCarouselButtons = useCallback(() => {
-    const track = featuredTrackRef.current;
-    if (!track) return;
-    setCanScrollFeaturedPrev(track.scrollLeft > 4);
-    setCanScrollFeaturedNext(
-      track.scrollLeft + track.clientWidth < track.scrollWidth - 4,
-    );
-  }, []);
+  const productsRef = useRef(null);
 
+  /* Subtle scroll parallax on Hero packshot & 3-card stair-step equalization */
   useEffect(() => {
-    updateFeaturedCarouselButtons();
-    window.addEventListener("resize", updateFeaturedCarouselButtons);
-    return () =>
-      window.removeEventListener("resize", updateFeaturedCarouselButtons);
-  }, [updateFeaturedCarouselButtons]);
+    let rafId = null;
 
-  const scrollFeaturedCarousel = (direction) => {
-    const track = featuredTrackRef.current;
-    if (!track) return;
-    const firstCard = track.querySelector(".home-product");
-    const step = firstCard
-      ? firstCard.getBoundingClientRect().width + 20
-      : track.clientWidth * 0.75;
-    track.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
+    const onFrame = () => {
+      const vh = window.innerHeight || 1;
+      const sy = window.scrollY;
 
-  const showSlide = useCallback(
-    (index) => {
-      setActiveSlide((index + HERO_SLIDES.length) % HERO_SLIDES.length);
-    },
-    [],
-  );
+      if (sy < vh * 1.4) {
+        setHeroOffset(Math.min(sy * 0.14, 110));
+      }
 
-  useEffect(() => {
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-
-    const updateMotionPreference = () => {
-      setReducedMotion(motionPreference.matches);
+      if (productsRef.current) {
+        const rect = productsRef.current.getBoundingClientRect();
+        const raw = 1 - (vh * 0.8 - rect.top) / (vh * 0.72);
+        setProductStagger(Math.min(Math.max(raw, 0), 1));
+      }
     };
 
-    updateMotionPreference();
-    motionPreference.addEventListener("change", updateMotionPreference);
+    const handleScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(onFrame);
+    };
+
+    onFrame();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
 
     return () => {
-      motionPreference.removeEventListener("change", updateMotionPreference);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
-  useEffect(() => {
-    if (carouselPaused || reducedMotion || HERO_SLIDES.length < 2) {
-      return undefined;
-    }
+  const seedProducts = useMemo(
+    () => PRODUCTS.filter((p) => p.category !== BIOLOGICAL_LABEL),
+    []
+  );
+  const biologicalProducts = useMemo(
+    () => PRODUCTS.filter((p) => p.category === BIOLOGICAL_LABEL),
+    []
+  );
 
-    const interval = window.setInterval(() => {
-      if (!document.hidden) {
-        setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
-      }
-    }, 5500);
+  const activeList = productTab === "biological" ? biologicalProducts : seedProducts;
+  const totalPages = Math.max(1, Math.ceil(activeList.length / PAGE_SIZE));
+  const safePage = Math.min(pageIdx, totalPages - 1);
+  const sliceStart =
+    safePage === totalPages - 1 && activeList.length > PAGE_SIZE
+      ? activeList.length - PAGE_SIZE
+      : safePage * PAGE_SIZE;
+  const visibleProducts = activeList.slice(sliceStart, sliceStart + PAGE_SIZE);
 
-    return () => window.clearInterval(interval);
-  }, [carouselPaused, reducedMotion]);
-
-  useEffect(() => {
-    const nextSlide = HERO_SLIDES[(activeSlide + 1) % HERO_SLIDES.length];
-    const image = new Image();
-    image.src = nextSlide.src;
-  }, [activeSlide]);
+  const switchTab = (tab) => {
+    setProductTab(tab);
+    setPageIdx(0);
+  };
 
   return (
-    <div className="home-page">
-      {/* =================================================
-          HERO
-      ================================================= */}
+    <div className="fm-home" data-custom-motion="true">
+      {/* =====================================================
+          CHAPTER 1: FULL-BLEED ARCHITECTURAL HERO
+      ===================================================== */}
+      <section className="fm-hero" data-nav-theme="dark">
+        <div className="fm-hero__backdrop" aria-hidden="true">
+          <img
+            src="/images/hero/hero-field.jpg"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="fm-hero__wash" />
+        </div>
 
-      <section className="home-hero">
-        <span className="home-hero-glow" aria-hidden="true" />
-
-        <div className="container home-hero-inner">
-          <div className="home-hero-copy rise-in">
-            <span className="eyebrow">
-              <FiShield aria-hidden="true" />
-              Trusted since {SITE.established}
+        <div className="fm-hero__grid">
+          {/* Left Column */}
+          <div className="fm-hero__left">
+            <span className="fm-hero__kicker">
+              TRUSTED SINCE {SITE.established} · BIOSTADT PARTNER
             </span>
-
-            <h1>
-              Better seeds.{" "}
-              <span className="home-hero-accent">Stronger harvests.</span>
-            </h1>
-
-            <p className="home-hero-text">
-              Nandi Seeds breeds, tests and delivers high-germination hybrid
-              and open-pollinated seed to farms across India, with lab
-              reports for every batch and agronomists who stay with you
-              through the season.
-            </p>
-
-            <div className="home-hero-actions">
-              <Link className="btn btn-primary" to="/seeds">
-                Explore Our Seeds
-                <FiArrowRight aria-hidden="true" />
-              </Link>
-
-              <a className="btn btn-outline" href={`tel:${SITE.phone}`}>
-                <FiPhone aria-hidden="true" />
-                Talk to an Agronomist
-              </a>
-            </div>
-
-            <ul className="home-hero-points tick-list">
-              <li>
-                <FiCheck aria-hidden="true" />
-                85%+ guaranteed germination on certified lots
-              </li>
-
-              <li>
-                <FiCheck aria-hidden="true" />
-                Batch-wise purity and moisture test reports
-              </li>
-
-              <li>
-                <FiCheck aria-hidden="true" />
-                Free field advisory for every purchase
-              </li>
-            </ul>
+            <SplitWords
+              as="h1"
+              className="fm-hero__h1"
+              text={"Better Seeds.\nStronger Harvests."}
+            />
           </div>
 
-          {/* HERO VISUAL */}
-          <div
-            className="home-hero-visual rise-in"
-            onMouseEnter={() => setCarouselHovered(true)}
-            onMouseLeave={() => setCarouselHovered(false)}
-            onFocusCapture={() => setCarouselFocused(true)}
-            onBlurCapture={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setCarouselFocused(false);
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                showSlide(activeSlide - 1);
-              } else if (event.key === "ArrowRight") {
-                event.preventDefault();
-                showSlide(activeSlide + 1);
-              }
-            }}
-            onPointerDown={(event) => {
-              pointerStart.current = event.clientX;
-            }}
-            onPointerUp={(event) => {
-              if (pointerStart.current === null) {
-                return;
-              }
-
-              const swipeDistance =
-                event.clientX - pointerStart.current;
-
-              pointerStart.current = null;
-
-              if (Math.abs(swipeDistance) > 45) {
-                showSlide(
-                  activeSlide + (swipeDistance < 0 ? 1 : -1),
-                );
-              }
-            }}
-            onPointerCancel={() => {
-              pointerStart.current = null;
-            }}
-            role="region"
-            aria-label="Hero image carousel"
-            tabIndex={0}
-          >
-            <div className="media-frame hero-frame" aria-live="off">
-              {HERO_SLIDES.map((slide, index) => (
-                <div
-                  className={`hero-slide ${index === activeSlide ? "hero-slide-active" : ""
-                    }`}
-                  key={slide.src}
-                  aria-hidden={index !== activeSlide}
-                >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchPriority={index === 0 ? "high" : "auto"}
-                    decoding="async"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
-              ))}
-
-              <div className="media-placeholder hero-placeholder">
-                Add /images/hero/hero-field.jpg
-              </div>
-
-              <button
-                className="hero-slide-control hero-slide-previous"
-                type="button"
-                aria-label="Previous hero image"
-                onClick={() => showSlide(activeSlide - 1)}
-              >
-                <FiArrowLeft aria-hidden="true" />
-              </button>
-
-              <button
-                className="hero-slide-control hero-slide-next"
-                type="button"
-                aria-label="Next hero image"
-                onClick={() => showSlide(activeSlide + 1)}
-              >
-                <FiArrowRight aria-hidden="true" />
-              </button>
-
-              <div
-                className="hero-slide-indicators"
-                aria-label="Hero images"
-              >
-                {HERO_SLIDES.map((slide, index) => (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    aria-label={`Show hero image ${index + 1}`}
-                    aria-pressed={index === activeSlide}
-                    className={
-                      index === activeSlide
-                        ? "hero-indicator-active"
-                        : ""
-                    }
-                    onClick={() => showSlide(index)}
-                  />
-                ))}
-              </div>
+          {/* Center Column: Real Flagship Packshot */}
+          <div className="fm-hero__center">
+            <div
+              className="fm-hero__artifact"
+              style={{ transform: `translate3d(0, ${heroOffset}px, 0)` }}
+            >
+              <img
+                src="/images/products/Nandi-75%20Packshot.png"
+                alt="Nandi 75 Pearl Millet certified seed packshot"
+              />
+              <span className="fm-hero__pedestal" aria-hidden="true" />
             </div>
+          </div>
 
-            <div className="hero-float hero-float-a">
-              <strong>120+</strong>
-              <span>Varieties developed</span>
-            </div>
-
-            <div className="hero-float hero-float-b">
-              <strong>8 Lakh+</strong>
-              <span>Farmers served</span>
+          {/* Right Column */}
+          <div className="fm-hero__right">
+            <SplitWords
+              as="h2"
+              className="fm-hero__h2"
+              text={`${SITE.tagline}.\n${SITE.subTagline}.`}
+              baseDelay={100}
+            />
+            <p className="fm-caps-copy fm-hero__lead">
+              NANDI SEEDS BREEDS, LAB-TESTS AND DELIVERS HIGH-GERMINATION PEARL
+              MILLET AND HYBRID MAIZE SEED ACROSS INDIA — WITH BATCH REPORTS AND
+              SEASON-LONG AGRONOMY SUPPORT.
+            </p>
+            <div className="fm-hero__cta">
+              <DotButton to="/seeds" variant="white">
+                EXPLORE SEEDS
+              </DotButton>
+              <DotButton to="/biological" variant="white">
+                BIOLOGICAL RANGE
+              </DotButton>
             </div>
           </div>
         </div>
+
+        {/* Compact Monochrome Certification Bar */}
+        <div className="fm-hero__strip">
+          <ul className="fm-hero__marks" aria-label="Certifications">
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert}>
+                <BotanicalCross size={12} />
+                <span>{cert.toUpperCase()}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
+      {/* =====================================================
+          CHAPTER 2: 50/50 FIELD FILM & PROVEN NUMBERS SPLIT
+      ===================================================== */}
+      <section className="fm-split-50" data-nav-theme="light">
+        {/* Left 50%: Real Farmer Field Video */}
+        <div className="fm-video-panel" data-nav-theme="dark">
+          <video
+            src="/videos/nandi-farmer-field.mp4"
+            poster="/images/hero/hero-field.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          <div className="fm-media-scrim" aria-hidden="true" />
 
-      {/* =================================================
-    TRUST STATS - ANIMATED COUNTERS
-================================================= */}
+          <div className="fm-video-panel__copy">
+            <SplitWords
+              as="h2"
+              className="fm-h2 fm-h2--white"
+              text="Quality you can measure, not just promise"
+            />
+            <p className="fm-caps-copy fm-caps-copy--white">
+              85%+ GUARANTEED GERMINATION ON CERTIFIED LOTS, TRACEABLE BATCH
+              CODES ON EVERY PACK, AND FREE FIELD ADVISORY FOR EVERY PURCHASE.
+            </p>
+          </div>
+        </div>
 
-      <section className="home-stats">
-        <div className="container">
-          <ul className="home-stats-grid">
+        {/* Right 50%: Warm Linen (#F4EDE6) + Real Nandi Stats */}
+        <div className="fm-numbers__content">
+          <SplitWords
+            as="h2"
+            className="fm-h2 fm-h2--olive"
+            text={"Three Decades in\nIndian Fields."}
+          />
+
+          <div className="fm-numbers__list">
             {STATS.map((stat) => (
-              <li key={stat.label} className="home-stat">
-                <CountUp
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  duration={1800}
-                />
-
-                <span>{stat.label}</span>
-              </li>
+              <div key={stat.label} className="fm-stat-row">
+                <div className="fm-stat-row__grid">
+                  <strong className="fm-stat-num">
+                    {stat.value}
+                    {stat.suffix}
+                  </strong>
+                  <span className="fm-stat-label">
+                    {stat.label.toUpperCase()}
+                  </span>
+                </div>
+                <DrawLine />
+              </div>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* =================================================
-          FEATURED SEEDS
-      ================================================= */}
-      <section className="section home-featured">
-        <div className="container">
-          {/* Section Heading */}
-          <div className="section-head">
-            <h2>Varieties farmers come back for</h2>
-
-            <p>
-              Every variety below is bred in-house, trialled across multiple
-              locations and released only after it clears our germination
-              and purity standards.
-            </p>
           </div>
-        </div>
 
-        {/* Full-Width Manual Carousel */}
-        <div
-          className="home-featured-carousel"
-          role="region"
-          aria-label="Featured Pearl Millet varieties"
-        >
-          <button
-            type="button"
-            className="home-featured-nav home-featured-nav-prev"
-            onClick={() => scrollFeaturedCarousel(-1)}
-            disabled={!canScrollFeaturedPrev}
-            aria-label="Previous varieties"
-          >
-            <FiChevronLeft aria-hidden="true" />
-          </button>
-
-          <ul
-            ref={featuredTrackRef}
-            className="home-product-grid home-featured-track"
-            onScroll={updateFeaturedCarouselButtons}
-          >
-            {Array.isArray(featuredProducts) &&
-              featuredProducts.map((product) => (
-                <HomeFeaturedProductCard
-                  key={product.slug}
-                  product={product}
-                />
-              ))}
-          </ul>
-
-          <button
-            type="button"
-            className="home-featured-nav home-featured-nav-next"
-            onClick={() => scrollFeaturedCarousel(1)}
-            disabled={!canScrollFeaturedNext}
-            aria-label="Next varieties"
-          >
-            <FiChevronRight aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="container">
-          {/* Browse Full Catalogue */}
-          <div className="home-featured-more">
-            <Link className="btn btn-outline" to="/seeds">
-              Browse the full catalogue
-              <FiArrowRight aria-hidden="true" />
-            </Link>
+          <div className="fm-numbers__foot">
+            <DotButton to="/about" variant="green">
+              ABOUT NANDI SEEDS
+            </DotButton>
           </div>
         </div>
       </section>
 
-      {/* =================================================
-          WHY CHOOSE US
-      ================================================= */}
-
-      <section className="section section-soft home-why">
-        <div className="container">
-          <div className="split">
-            <div className="home-why-copy">
-            
-
-              <h2 className="home-why-title">
-                Quality you can measure, not just promise
-              </h2>
-
-              <p className="home-why-text">
-                Seed is the smallest input on a farm and the biggest driver
-                of yield. We treat it that way, from the first breeder plot
-                to the bag that reaches your dealer.
-              </p>
-
-              <ul className="tick-list home-why-list">
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Independent lab testing on every released lot
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Traceable batch codes printed on every pack
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Replacement guarantee on germination shortfalls
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Carefully selected and quality-checked seed varieties
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Consistent quality standards across every batch
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Clear product information for easy variety selection
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Reliable packaging designed to protect seed quality
-                </li>
-
-                <li>
-                  <FiCheck aria-hidden="true" />
-                  Customer-focused support for product and usage queries
-                </li>
-              </ul>
-
-              <Link
-                className="btn btn-primary home-why-cta"
-                to="/about"
-              >
-                About Nandi Seeds
-                <FiArrowRight aria-hidden="true" />
-              </Link>
+      {/* =====================================================
+          CHAPTER 3: SEED PORTFOLIO — 3-COLUMN SAGE BREAKOUT CARDS
+      ===================================================== */}
+      <section
+        id="s-products"
+        ref={productsRef}
+        className="fm-products"
+        data-nav-theme="light"
+      >
+        <div className="fm-products__container">
+          <div className="fm-products__head">
+            <div>
+              <span className="fm-eyebrow-olive">OUR SEED CATALOGUE</span>
+              <SplitWords
+                as="h2"
+                className="fm-h2 fm-h2--olive"
+                text="Varieties farmers come back for."
+              />
             </div>
 
-            <ul className="grid grid-2 home-value-grid">
-              {VALUES.slice(0, 4).map((value) => {
-                const Icon = resolveIcon(value.icon);
-
-                return (
-                  <li
-                    key={value.title}
-                    className="card card-hover home-value"
-                  >
-                    <span className="home-value-icon">
-                      <Icon aria-hidden="true" />
-                    </span>
-
-                    <h3>{value.title}</h3>
-                    <p>{value.text}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================
-          HOW WE WORK
-      ================================================= */}
-
-      <section className="section home-process">
-        <div className="container">
-          <div className="section-head">
-            
-            <h2>From breeder plot to your field</h2>
-            <p>
-              Four controlled stages stand between a promising parent line
-              and the pack that reaches your dealer counter.
-            </p>
-          </div>
-
-          <ol className="grid grid-4 home-process-grid">
-            {PROCESS_STEPS.map((step) => (
-              <li
-                key={step.step}
-                className="home-process-step"
+            <div className="fm-products__controls">
+              <div
+                className="fm-products__tabs"
+                role="tablist"
+                aria-label="Seed categories"
               >
-                <span className="home-process-number">
-                  {step.step}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={productTab === "seeds"}
+                  className={productTab === "seeds" ? "is-active" : ""}
+                  onClick={() => switchTab("seeds")}
+                >
+                  PEARL MILLET ({seedProducts.length})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={productTab === "biological"}
+                  className={productTab === "biological" ? "is-active" : ""}
+                  onClick={() => switchTab("biological")}
+                >
+                  HYBRID MAIZE · BIOLOGICAL ({biologicalProducts.length})
+                </button>
+              </div>
+
+              <div className="fm-products__pager">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPageIdx((p) => (p - 1 + totalPages) % totalPages)
+                  }
+                  aria-label="Previous varieties"
+                >
+                  ←
+                </button>
+                <span>
+                  {safePage + 1} / {totalPages}
                 </span>
-
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* =================================================
-          SERVICES PREVIEW
-      ================================================= */}
-
-      <section className="section section-green home-services">
-        <div className="container">
-          <div className="section-head">
-           
-
-            <h2>Services that protect your investment</h2>
-
-            <p>
-              Buying good seed is step one. We stay involved with trials,
-              testing and field advisory so the crop actually performs.
-            </p>
+                <button
+                  type="button"
+                  onClick={() => setPageIdx((p) => (p + 1) % totalPages)}
+                  aria-label="Next varieties"
+                >
+                  →
+                </button>
+              </div>
+            </div>
           </div>
 
-          <ul className="grid grid-3 home-service-grid">
-            {previewServices.map((service) => {
-              const Icon = resolveIcon(service.icon);
+          <div className="fm-products__grid">
+            {visibleProducts.map((product, idx) => {
+              const isBio = product.category === BIOLOGICAL_LABEL;
+              const detailUrl = `/${isBio ? "biological" : "seeds"}/${product.slug}`;
+              const offsetPx = Math.round(idx * 16 * productStagger);
+              const maturity = product.specs?.maturity || "CERTIFIED";
+              const yieldVal =
+                product.specs?.expectedYield ||
+                product.specs?.season ||
+                "LAB TESTED";
+              const traitSummary =
+                product.specs?.panicle ||
+                product.specs?.plantType ||
+                product.specs?.tolerance ||
+                product.short ||
+                "";
 
               return (
-                <li
-                  key={service.slug}
-                  className="home-service"
+                <Link
+                  key={product.slug}
+                  to={detailUrl}
+                  className="fm-product-card"
+                  style={{ transform: `translate3d(0, ${offsetPx}px, 0)` }}
                 >
-                  <img
-                    className="home-service-image"
-                    src={service.image}
-                    alt=""
-                    loading="lazy"
-                    aria-hidden="true"
-                  />
+                  {/* Top Packshot Showcase Zone (Zero Dead Gap) */}
+                  <div className="fm-product-card__stage">
+                    <div className="fm-product-card__packshot">
+                      {product.image && (
+                        <img
+                          src={product.image}
+                          alt={product.imageAlt || `${product.name} seed packshot`}
+                          loading="lazy"
+                        />
+                      )}
+                    </div>
+                  </div>
 
-                  <span className="home-service-icon">
-                    <Icon aria-hidden="true" />
+                  <span className="fm-product-card__arrow" aria-hidden="true">
+                    ↗
                   </span>
 
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
+                  {/* Tight Structured Info Block */}
+                  <div className="fm-product-card__copy">
+                    <span className="fm-product-card__crop">
+                      {product.crop.toUpperCase()}
+                    </span>
+                    <h3>{product.name}</h3>
+
+                    <dl className="fm-product-card__metrics">
+                      <div>
+                        <dt>MATURITY</dt>
+                        <dd>{maturity.toUpperCase()}</dd>
+                      </div>
+                      <div>
+                        <dt>EXPECTED YIELD</dt>
+                        <dd>{yieldVal.toUpperCase()}</dd>
+                      </div>
+                    </dl>
+
+                    {traitSummary && (
+                      <p className="fm-product-card__trait">
+                        {traitSummary.toUpperCase()}
+                      </p>
+                    )}
+
+                    <span className="fm-product-card__cta">
+                      <span>VIEW VARIETY</span>
+                      <i aria-hidden="true">→</i>
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="fm-products__more">
+            <DotButton
+              to={productTab === "biological" ? "/biological" : "/seeds"}
+              variant="green"
+            >
+              {productTab === "biological"
+                ? "VIEW ALL BIOLOGICAL VARIETIES"
+                : "VIEW ALL PEARL MILLET SEEDS"}
+            </DotButton>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          CHAPTER 4: HOW WE WORK — CONCISE FOREST OLIVE CHAPTER
+      ===================================================== */}
+      <section className="fm-process" data-nav-theme="dark">
+        <div className="fm-process__head">
+          <SplitWords
+            as="h2"
+            className="fm-h2 fm-h2--beige"
+            text={"From breeder plot\nto your field."}
+          />
+          <p className="fm-caps-copy fm-caps-copy--beige fm-process__intro">
+            FOUR CONTROLLED STAGES STAND BETWEEN A PROMISING PARENT LINE AND THE
+            CERTIFIED PACK THAT REACHES YOUR DEALER COUNTER.
+          </p>
+        </div>
+
+        <ol className="fm-process__grid">
+          {PROCESS_STEPS.map((step) => (
+            <li key={step.step} className="fm-pillar-card">
+              <div className="fm-pillar-card__top">
+                <BotanicalCross size={18} />
+                <span className="fm-pillar-card__num">{step.step}</span>
+              </div>
+              <div className="fm-pillar-card__bottom">
+                <h3>{step.title}</h3>
+                <p className="fm-caps-copy">{step.text.toUpperCase()}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* =====================================================
+          CHAPTER 5: AGRI SOLUTIONS SPLIT + GROWER TESTIMONIALS
+      ===================================================== */}
+      <section className="fm-solutions-split" data-nav-theme="light">
+        {/* Left 50%: Interactive Agri Solutions Index on Warm Linen */}
+        <div className="fm-solutions__left">
+          <div>
+            <span className="fm-eyebrow-olive">AGRI SOLUTIONS</span>
+            <SplitWords
+              as="h2"
+              className="fm-h2 fm-h2--olive"
+              text={"Services that protect\nyour investment."}
+            />
+          </div>
+
+          <ul className="fm-solutions__list">
+            {SERVICES.map((srv, idx) => {
+              const isOpen = idx === activeService;
+              return (
+                <li key={srv.slug} className="fm-solution-item">
+                  <button
+                    type="button"
+                    className={`fm-solution-trigger ${isOpen ? "is-open" : ""}`}
+                    onClick={() => setActiveService(idx)}
+                    onMouseEnter={() => setActiveService(idx)}
+                    aria-expanded={isOpen}
+                  >
+                    <span className="fm-solution-num">0{idx + 1}</span>
+                    <span className="fm-solution-title">{srv.title}</span>
+                    <span className="fm-solution-icon" aria-hidden="true">
+                      {isOpen ? "—" : "+"}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <p className="fm-caps-copy fm-solution-body">
+                      {srv.text.toUpperCase()}
+                    </p>
+                  )}
                 </li>
               );
             })}
           </ul>
 
-          <div className="home-services-more">
-            <Link
-              className="btn btn-ghost-light"
-              to="/agri-solutions"
-            >
-              See all Agri Solutions
-              <FiArrowRight aria-hidden="true" />
-            </Link>
+          <div>
+            <DotButton to="/agri-solutions" variant="green">
+              SEE ALL AGRI SOLUTIONS
+            </DotButton>
+          </div>
+        </div>
+
+        {/* Right 50%: Field Photo + Diagonal Corner-Kissing #F4EDE6 Cutouts */}
+        <div className="fm-trials__right" data-nav-theme="dark">
+          <img
+            src={SERVICES[activeService]?.image || "/images/gallery/field-demo.jpg"}
+            alt={SERVICES[activeService]?.title || "Nandi Seeds field trial"}
+            className="fm-trials__photo"
+            loading="lazy"
+          />
+          <div className="fm-media-scrim" aria-hidden="true" />
+
+          <div className="fm-cutout-pair" data-nav-theme="light">
+            <div className="fm-cutout-box fm-cutout-box--top">
+              <span className="fm-cutout-label">Lab Reports</span>
+              <p className="fm-caps-copy">
+                PRINTED GERMINATION &amp; PURITY REPORT FOR EVERY RELEASED LOT.
+              </p>
+            </div>
+            <div className="fm-cutout-box fm-cutout-box--diagonal">
+              <span className="fm-cutout-label">Field Support</span>
+              <p className="fm-caps-copy">
+                SOWING, NUTRITION &amp; PEST ADVISORIES ON WHATSAPP AND IN-FIELD.
+              </p>
+            </div>
+          </div>
+
+          <div className="fm-trials__cta">
+            <SplitWords
+              as="h2"
+              className="fm-h2 fm-h2--white"
+              text="1,400+ authorised dealer counters across India."
+            />
+            <DotButton to="/dealers" variant="filled-white">
+              FIND A DEALER
+            </DotButton>
           </div>
         </div>
       </section>
 
-      {/* =================================================
-          TESTIMONIALS
-      ================================================= */}
+      {/* Compact Grower & Dealer Voices Strip */}
+      <section className="fm-voices" data-nav-theme="dark">
+        <img
+          src="/images/gallery/grower-meet.jpg"
+          alt=""
+          aria-hidden="true"
+          className="fm-voices__bg"
+          loading="lazy"
+        />
+        <div className="fm-voices__scrim" aria-hidden="true" />
 
-      <section className="section home-testimonials">
-        <div className="container">
-          <div className="section-head">
-           
-            <h2>Results from the field</h2>
+        <div className="fm-voices__inner">
+          <div className="fm-voices__head">
+            <SplitWords
+              as="h2"
+              className="fm-h2 fm-h2--white"
+              text="Results from the field."
+            />
+            <DotButton to="/gallery" variant="white">
+              VIEW FIELD GALLERY
+            </DotButton>
           </div>
 
-          <ul className="grid grid-3 home-testimonial-grid">
+          <ul className="fm-voices__grid">
             {TESTIMONIALS.map((item) => (
-              <li
-                key={item.name}
-                className="card home-testimonial"
-              >
-                <p className="home-testimonial-quote">
-                  {item.quote}
-                </p>
-
-                <div className="home-testimonial-person">
+              <li key={item.name} className="fm-voice-card">
+                <div className="fm-voice-card__top">
+                  <BotanicalCross size={16} />
+                  <span>{item.place.toUpperCase()}</span>
+                </div>
+                <p className="fm-caps-copy">“{item.quote.toUpperCase()}”</p>
+                <div className="fm-voice-card__person">
                   <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                  <span className="home-testimonial-place">
-                    {item.place}
-                  </span>
+                  <span>{item.role.toUpperCase()}</span>
                 </div>
               </li>
             ))}
           </ul>
-
-          <div
-            className="home-video-placeholder"
-            aria-label="Nandi Seeds field demonstration video"
-          >
-
-            <video
-              ref={videoRef}
-              className="home-video"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="auto"
-            >
-              <source
-                src="/videos/nandi-farmer-field.mp4"
-                type="video/mp4"
-              />
-
-              Your browser does not support the video tag.
-            </video>
-
-
-          </div>
         </div>
       </section>
 
-      {/* =================================================
-          CALL TO ACTION
-      ================================================= */}
+      {/* =====================================================
+          CHAPTER 6: PRE-FOOTER MOSS-OLIVE CTA + SWISS MOSAIC
+      ===================================================== */}
+      <section className="fm-mega-cta" data-nav-theme="dark">
+        <div className="fm-mega-cta__grid">
+          <div className="fm-mega-cta__text">
+            <span className="fm-mega-cta__eyebrow">
+              {SITE.name.toUpperCase()} · {SITE.tagline.toUpperCase()},{" "}
+              {SITE.subTagline.toUpperCase()}
+            </span>
 
-      <section className="cta-band">
-        <div className="container cta-band-inner">
-          <div>
-            <h2>Not sure which variety suits your soil?</h2>
+            <SplitWords
+              as="h2"
+              className="fm-mega-cta__display"
+              text="Sow With Certainty."
+            />
 
-            <p>
-              Send us your district, soil type and sowing window. Our
-              agronomy team will suggest the right varieties and share the
-              closest dealer details.
+            <p className="fm-caps-copy fm-caps-copy--beige fm-mega-cta__sub">
+              NOT SURE WHICH VARIETY SUITS YOUR SOIL? SHARE YOUR DISTRICT, SOIL
+              TYPE AND SOWING WINDOW WITH OUR AGRONOMY TEAM — OR APPLY TO JOIN
+              OUR AUTHORISED DEALER NETWORK.
             </p>
+
+            <div className="fm-mega-cta__actions">
+              <DotButton to="/contact" variant="filled-white">
+                GET A RECOMMENDATION
+              </DotButton>
+              <DotButton to="/dealers" variant="white">
+                BECOME A DEALER
+              </DotButton>
+            </div>
           </div>
 
-          <div className="cta-band-actions">
-            <Link className="btn btn-gold" to="/contact">
-              Get a Recommendation
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-
-            <Link
-              className="btn btn-ghost-light"
-              to="/dealers"
-            >
-              Find a Dealer
-            </Link>
+          {/* 6-Tile Diagonal Swiss Checkerboard Crop Mosaic */}
+          <div className="fm-mosaic" aria-hidden="true">
+            <div className="fm-mosaic__tile fm-mosaic__t1">
+              <img
+                src="/images/products/maize-hybrid-nandi-555.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div className="fm-mosaic__tile fm-mosaic__t2" />
+            <div className="fm-mosaic__tile fm-mosaic__t3">
+              <img
+                src="/images/gallery/harvest-visit.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div className="fm-mosaic__tile fm-mosaic__t4" />
+            <div className="fm-mosaic__tile fm-mosaic__t5">
+              <img
+                src="/images/gallery/processing-unit.jpg"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <div className="fm-mosaic__tile fm-mosaic__t6" />
           </div>
         </div>
       </section>

@@ -1,202 +1,110 @@
+import React from "react";
 import { Link } from "react-router-dom";
-import {
-  FiFacebook,
-  FiInstagram,
-  FiLinkedin,
-  FiYoutube,
-  FiMapPin,
-  FiPhone,
-  FiMail,
-  FiArrowUp,
-  FiArrowRight,
-} from "react-icons/fi";
-
-import { SITE, NAV_LINKS, SOCIAL_LINKS, SEED_CATEGORY_LINKS } from "../data/siteData";
-
+import { SITE, SOCIAL_LINKS } from "../data/siteData";
 import "./Footer.css";
 
 /* =========================================================
-   Footer
-   Four column site footer: brand, quick links, seed range
-   and contact details, plus a bottom copyright bar.
+   FARM MINERALS WARM LINEN (#F4EDE6) EDITORIAL FOOTER
+   Sits cleanly as the final curtain-reveal chapter in #F4EDE6
+   with clean all-caps columns, right-aligned email/social stack,
+   and centered 4-petal botanical emblem.
 ========================================================= */
-
-const SOCIAL_ICONS = {
-  facebook: FiFacebook,
-  instagram: FiInstagram,
-  linkedin: FiLinkedin,
-  youtube: FiYoutube,
-};
 
 function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="footer-main">
-        <div className="container footer-grid">
-          {/* =================================================
-              BRAND
-          ================================================= */}
+    <footer className="fm-footer" data-nav-theme="light">
+      <div className="fm-footer__inner">
+        {/* TOP ROW */}
+        <div className="fm-footer__top">
+          {/* LEFT 4 ALL-CAPS EDITORIAL COLUMNS */}
+          <div className="fm-footer__cols">
+            <div className="fm-footer__col">
+              <span className="fm-footer__heading">SEED RANGE</span>
+              <Link to="/seeds">PEARL MILLET HYBRIDS</Link>
+              <Link to="/biological">BIOLOGICAL HYBRID MAIZE</Link>
+              <Link to="/seeds">STARTER TRIAL PACKS</Link>
+            </div>
 
-          <div className="footer-brand">
-            <Link to="/" className="footer-logo">
-              <img
-                src="/images/logo/nandi-seeds-logo.png"
-                alt={SITE.name}
-                width="90"
-                height="20"
-              />
-            </Link>
+            <div className="fm-footer__col">
+              <span className="fm-footer__heading">AGRI SOLUTIONS</span>
+              <Link to="/agri-solutions">CONTRACT SEED PRODUCTION</Link>
+              <Link to="/agri-solutions">VARIETY TRIALS &amp; DEMOS</Link>
+              <Link to="/agri-solutions">QUALITY &amp; PURITY TESTING</Link>
+              <Link to="/agri-solutions">SEED BIO-COATING</Link>
+            </div>
 
-            <p className="footer-tagline">{SITE.tagline}</p>
-            <p className="footer-subtagline">{SITE.subTagline}</p>
+            <div className="fm-footer__col">
+              <span className="fm-footer__heading">COMPANY</span>
+              <Link to="/about">ABOUT NANDI SEEDS</Link>
+              <Link to="/about">BREEDING R&amp;D</Link>
+              <Link to="/gallery">FIELD GALLERY</Link>
+            </div>
 
-            <p className="footer-description">
-              Breeding, producing and delivering high-germination seed to
-              Indian farms since {SITE.established}. Backed by lab testing,
-              field trials and on-ground agronomy support.
-            </p>
-
-            <ul className="footer-socials">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = SOCIAL_ICONS[social.icon];
-
-                return (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.label}
-                    >
-                      {Icon ? <Icon /> : null}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="fm-footer__col">
+              <span className="fm-footer__heading">NETWORK</span>
+              <Link to="/dealers">BECOME A DEALER</Link>
+              <Link to="/contact">AGRONOMY ADVISORY</Link>
+              <Link to="/contact">CONTACT US</Link>
+            </div>
           </div>
 
-          {/* =================================================
-              QUICK LINKS
-          ================================================= */}
+          {/* RIGHT CONTACT & VERTICAL SOCIAL STACK */}
+          <div className="fm-footer__right">
+            <p className="fm-footer__prompt">
+              IF YOU HAVE ANY QUESTIONS FEEL FREE TO CONTACT US:
+            </p>
+            <a href={`mailto:${SITE.email}`} className="fm-footer__email">
+              {SITE.email.toUpperCase()}
+            </a>
+            <a href={`tel:${SITE.phone}`} className="fm-footer__phone">
+              {SITE.phone}
+            </a>
 
-          <nav className="footer-column" aria-label="Quick links">
-            <h3 className="footer-title">Company</h3>
-
-            <ul className="footer-links">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to}>
-                    <FiArrowRight aria-hidden="true" />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link to="/contact">
-                  <FiArrowRight aria-hidden="true" />
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          {/* =================================================
-              SEED RANGE
-          ================================================= */}
-
-          <nav className="footer-column" aria-label="Seed range">
-            <h3 className="footer-title">Seed Range</h3>
-
-            <ul className="footer-links">
-              {SEED_CATEGORY_LINKS.map((category) => (
-                <li key={category.label}>
-                  <Link to={category.to}>
-                    <FiArrowRight aria-hidden="true" />
-                    {category.label}
-                  </Link>
+            <ul className="fm-footer__socials">
+              {SOCIAL_LINKS.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer">
+                    {s.label.toUpperCase()}
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
-
-          {/* =================================================
-              CONTACT
-          ================================================= */}
-
-          <div className="footer-column">
-            <h3 className="footer-title">Reach Us</h3>
-
-            <ul className="footer-contact">
-              <li>
-                <FiMapPin aria-hidden="true" />
-                <span>
-                  {SITE.addressLine1}
-                  <br />
-                  {SITE.addressLine2}
-                  <br />
-                  {SITE.addressLine3}
-                </span>
-              </li>
-
-              <li>
-                <FiPhone aria-hidden="true" />
-                <span>
-                  <a href={`tel:${SITE.phone}`}>{SITE.phone}</a>
-                  <br />
-                  <a href={`tel:${SITE.phoneAlt}`}>{SITE.phoneAlt}</a>
-                </span>
-              </li>
-
-              <li>
-                <FiMail aria-hidden="true" />
-                <span>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-                </span>
-              </li>
-            </ul>
-
-            <p className="footer-hours">{SITE.hours}</p>
           </div>
         </div>
-      </div>
 
-      {/* =================================================
-          BOTTOM BAR
-      ================================================= */}
-
-      <div className="footer-bottom">
-        <div className="container footer-bottom-inner">
-          <p>
-            &copy; {currentYear} {SITE.name}. All rights reserved.
+        {/* BOTTOM 3-COLUMN BAR */}
+        <div className="fm-footer__bottom">
+          <p className="fm-footer__copy">
+            &copy; {currentYear}. {SITE.name.toUpperCase()} PVT. LTD.
           </p>
 
+          <Link
+            to="/"
+            className="fm-footer__emblem"
+            aria-label={`${SITE.name} home`}
+          >
+            <img
+              src="/images/logo/nandi-seeds-logo-transparent.png"
+              alt={SITE.name}
+              width="76"
+              height="70"
+              loading="lazy"
+            />
+          </Link>
 
-          <div className="footer-bottom-links">
-            <Link to="/about">About</Link>
-
-            <Link to="/dealers">Become a Dealer</Link>
-
+          <div className="fm-footer__legal">
+            <span>NASHIK, MAHARASHTRA</span>
+            <span>·</span>
             <a
               href="https://virtumedia.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-credit-link"
-              aria-label="Developed by VirtuMedia"
             >
-              <span>Developed By</span>
-              <img
-                src="/images/logo/virtumedia-logo.png"
-                alt=""
-                width="20"
-                height="20"
-              />
-              <strong>VirtuMedia</strong>
+              DEVELOPED BY VIRTUMEDIA
             </a>
           </div>
-
         </div>
       </div>
     </footer>
