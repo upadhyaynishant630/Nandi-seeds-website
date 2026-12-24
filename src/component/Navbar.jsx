@@ -91,8 +91,6 @@ function Navbar() {
     setHoveredItem(null);
   };
 
-  const isEarthAccent = hoveredItem === "/biological";
-
   return (
     <>
       <header
@@ -160,9 +158,7 @@ function Navbar() {
 
       <aside
         id="fm-editorial-drawer"
-        className={`fm-drawer ${menuOpen ? "is-open" : ""} ${
-          isEarthAccent ? "fm-drawer--terracotta" : ""
-        }`}
+        className={`fm-drawer ${menuOpen ? "is-open" : ""}`}
         aria-hidden={!menuOpen}
         aria-label="Site navigation"
       >

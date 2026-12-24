@@ -42,7 +42,7 @@
   font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(64, 79, 29, 0.5);
+  color: rgba(1, 99, 53, 0.5);
 }
 
 .fm-footer__col a {
@@ -71,7 +71,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(64, 79, 29, 0.58);
+  color: rgba(1, 99, 53, 0.58);
 }
 
 .fm-footer__email {
@@ -80,7 +80,7 @@
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--fm-main-green, #404f1d);
-  border-bottom: 1px solid rgba(64, 79, 29, 0.35);
+  border-bottom: 1px solid rgba(1, 99, 53, 0.35);
   padding-bottom: 2px;
   transition: opacity 0.25s ease;
 }
@@ -127,11 +127,11 @@
   font-size: 0.76rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(64, 79, 29, 0.68);
+  color: rgba(1, 99, 53, 0.68);
 }
 
 .fm-footer__copy {
-  color: rgba(64, 79, 29, 0.68);
+  color: rgba(1, 99, 53, 0.68);
   font-size: 0.76rem;
 }
 

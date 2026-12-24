@@ -63,17 +63,17 @@
      Used to offset sticky sub-bars (e.g. the products filter). */
   --navbar-total: calc(var(--navbar-height) + var(--navbar-strip));
 
-  /* Farm Minerals Editorial Tokens */
-  --fm-beige: #f4ede6;
-  --fm-beige-deep: #e7ddd3;
-  --fm-main-green: #404f1d;
-  --fm-heading-olive: #636f3d;
-  --fm-card-olive: #4c5b20;
-  --fm-moss: #596a33;
-  --fm-sage: #7c914d;
-  --fm-obsidian: #0a0d0d;
-  --fm-terracotta: #e07a4f;
-  --fm-rule: rgba(78, 85, 56, 0.22);
+  /* Brand palette: Nandi green, fresh leaf, and the logo's gold accent */
+  --fm-beige: #f4faf6;
+  --fm-beige-deep: #e3f1e8;
+  --fm-main-green: #016335;
+  --fm-heading-olive: #028045;
+  --fm-card-olive: #14562b;
+  --fm-moss: #1f7a3d;
+  --fm-sage: #3aa35c;
+  --fm-obsidian: #0d1a12;
+  --fm-gold: #d9a53b;
+  --fm-rule: rgba(2, 128, 69, 0.2);
 
   /* Type */
   --font-sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -633,12 +633,12 @@ html.motion-ready [data-text-motion] .home-hero-accent {
 
 
 /* =========================================
-   FARM MINERALS ULTRA-THIN 4PX OLIVE SCROLLBAR
+   NANDI SEEDS ULTRA-THIN 4PX BRAND SCROLLBAR
 ========================================= */
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: #8fa36c transparent;
+  scrollbar-color: var(--green-500) transparent;
 }
 
 html::-webkit-scrollbar,
@@ -655,11 +655,11 @@ body::-webkit-scrollbar-track {
 
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
-  background: #8fa36c;
+  background: var(--green-500);
   border-radius: 0;
 }
 
 html::-webkit-scrollbar-thumb:hover,
 body::-webkit-scrollbar-thumb:hover {
-  background: #636f3d;
+  background: var(--green-800);
 }

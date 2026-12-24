@@ -1,6 +1,6 @@
 /* =========================================================
    NANDI SEEDS — SHARED EDITORIAL STYLES (all inner pages)
-   Warm Linen #F4EDE6 · Forest #404F1D · Olive #636F3D · Sage #7C914D · Moss #596A33
+   Soft Green #F4FAF6 · Forest #016335 · Nandi Green #028045 · Leaf #3AA35C
    Sharp 0px geometry, zero shadows, all-caps micro-copy.
 ========================================================= */
 
@@ -38,7 +38,7 @@
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(64, 79, 29, 0.58);
+  color: rgba(1, 99, 53, 0.58);
 }
 
 .ed-section { padding: clamp(60px, 6.5vw, 100px) var(--pad-x); }
@@ -131,7 +131,7 @@
   width: 100%;
   padding: 10px 0;
   border: 0;
-  border-bottom: 1px solid rgba(64, 79, 29, 0.4);
+  border-bottom: 1px solid rgba(1, 99, 53, 0.4);
   background: transparent;
   font-size: 0.92rem;
   letter-spacing: 0.03em;
@@ -140,9 +140,9 @@
   outline: none;
   transition: border-color 0.25s ease;
 }
-.ed-search input::placeholder { color: rgba(64, 79, 29, 0.5); }
+.ed-search input::placeholder { color: rgba(1, 99, 53, 0.5); }
 .ed-search input:focus { border-bottom-color: var(--fm-main-green, #404f1d); }
-.ed-count { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(64, 79, 29, 0.65); }
+.ed-count { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(1, 99, 53, 0.65); }
 
 .ed-tabs { display: flex; flex-wrap: wrap; gap: 22px; }
 .ed-tabs button, .ed-tabs a {
@@ -151,7 +151,7 @@
   font-size: 0.82rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(64, 79, 29, 0.52);
+  color: rgba(1, 99, 53, 0.52);
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 .ed-tabs button:hover, .ed-tabs button.is-active,
@@ -232,7 +232,7 @@
 .ed-pd__arrow:hover { background: var(--fm-beige); color: var(--fm-main-green); }
 
 .ed-pd__info { display: flex; flex-direction: column; padding-top: 8px; }
-.ed-pd__crop { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(64, 79, 29, 0.6); }
+.ed-pd__crop { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(1, 99, 53, 0.6); }
 .ed-pd__name {
   margin-top: 10px;
   font-family: var(--font-sans);
@@ -251,7 +251,7 @@
   padding: 13px 0;
   border-bottom: 1px solid var(--fm-rule);
 }
-.ed-specs dt { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(64, 79, 29, 0.6); }
+.ed-specs dt { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(1, 99, 53, 0.6); }
 .ed-specs dd { font-size: 0.92rem; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--fm-card-olive); }
 .ed-points { margin-top: 22px; display: grid; gap: 8px; }
 .ed-points li { display: flex; gap: 10px; align-items: flex-start; }
@@ -328,7 +328,7 @@
 .ed-gallery__item:hover img { transform: scale(1.05); }
 .ed-gallery__cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--fm-rule); }
 .ed-gallery__cap strong { font-size: 1.05rem; font-weight: 500; color: var(--fm-card-olive); }
-.ed-gallery__cap span { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(64, 79, 29, 0.6); }
+.ed-gallery__cap span { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(1, 99, 53, 0.6); }
 
 /* ---------- Stats band ---------- */
 .ed-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
@@ -355,14 +355,14 @@
 .ed-form { display: flex; flex-direction: column; gap: 22px; margin-top: 26px; }
 .ed-form .form-row { gap: 22px; }
 .ed-form .form-field { gap: 4px; }
-.ed-form .form-field > span { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(64, 79, 29, 0.7); }
+.ed-form .form-field > span { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(1, 99, 53, 0.7); }
 .ed-form .form-field > span em { color: #a24a2a; }
 .ed-form .form-field input,
 .ed-form .form-field select,
 .ed-form .form-field textarea {
   padding: 10px 0;
   border: 0;
-  border-bottom: 1px solid rgba(64, 79, 29, 0.4);
+  border-bottom: 1px solid rgba(1, 99, 53, 0.4);
   border-radius: 0;
   background: transparent;
   font-size: 1rem;
@@ -375,7 +375,7 @@
 .ed-form .form-field select:focus,
 .ed-form .form-field textarea:focus { border-bottom-color: var(--fm-main-green); box-shadow: none; }
 .ed-form .form-field input::placeholder,
-.ed-form .form-field textarea::placeholder { color: rgba(64, 79, 29, 0.38); }
+.ed-form .form-field textarea::placeholder { color: rgba(1, 99, 53, 0.38); }
 .ed-form .form-error { color: #a24a2a; font-size: 0.74rem; letter-spacing: 0.04em; }
 .ed-formwrap .contact-alert { border-radius: 0; margin: 20px 0 0; }
 .ed-submit { align-self: flex-start; }

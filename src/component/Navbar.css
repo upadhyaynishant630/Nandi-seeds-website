@@ -91,7 +91,7 @@
 }
 
 .fm-header--olive .fm-nandi-logo-mask {
-  background-color: #1f6b35;
+  background-color: var(--logo-green);
 }
 
 /* Right: SEEDS · BIOLOGICAL · CONTACT US */
@@ -189,11 +189,6 @@
 
 .fm-drawer.is-open {
   transform: translate3d(0, 0, 0);
-}
-
-/* Biological Hover Easter Egg (Terracotta Soil Shift) */
-.fm-drawer--terracotta {
-  background: #5b2c1a;
 }
 
 .fm-drawer__rail {

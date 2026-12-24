@@ -131,7 +131,7 @@ function ProductView({ product }) {
 
         {/* Info */}
         <div className="ed-pd__info">
-          <div className="ed-crumbs" style={{ color: "rgba(64,79,29,.65)" }}>
+          <div className="ed-crumbs" style={{ color: "rgba(1,99,53,.65)" }}>
             <Link to="/">Home</Link>
             <span>/</span>
             <Link to={basePath}>{isBio ? "Biological" : "Seeds"}</Link>
