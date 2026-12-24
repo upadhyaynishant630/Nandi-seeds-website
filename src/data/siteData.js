@@ -72,7 +72,7 @@ export const SEED_CATEGORY_LINKS = [
 
 export const STATS = [
   {
-    value: 30,
+    value: 40,
     suffix: "+",
     label: "Years in seed production",
   },
@@ -87,7 +87,7 @@ export const STATS = [
     label: "Farmers served across India",
   },
   {
-    value: 1400,
+    value: 2000,
     suffix: "+",
     label: "Authorised dealer counters",
   },
