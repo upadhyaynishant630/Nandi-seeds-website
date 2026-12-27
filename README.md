@@ -95,20 +95,20 @@ Nandi-seeds-website/
 
 ## Routes
 
-| Path                  | Page            | Purpose                                    |
-| --------------------- | --------------- | ------------------------------------------ |
-| `/`                   | `Home`          | Hero, stats, featured seeds, testimonials  |
-| `/about`              | `About`         | Story, mission, values, certifications     |
-| `/seeds`              | `Products`      | Searchable seed catalogue                  |
-| `/seeds/:slug`        | `ProductDetail` | Full characteristics for one variety       |
-| `/biological`         | `Products`      | Biological seed catalogue                   |
-| `/biological/:slug`   | `ProductDetail` | Full characteristics for one variety       |
-| `/agri-solutions`     | `Services`      | Agri solutions, delivery process, FAQ       |
-| `/services`           | Redirect        | Redirects to `/agri-solutions`              |
-| `/gallery`            | `Gallery`       | Filterable photo grid                      |
-| `/dealers`            | `Dealers`       | Dealership pitch + application form        |
-| `/contact`            | `Contact`       | Enquiry form + contact details             |
-| `*`                   | `NotFound`      | 404 fallback                               |
+| Path                | Page            | Purpose                                   |
+| ------------------- | --------------- | ----------------------------------------- |
+| `/`                 | `Home`          | Hero, stats, featured seeds, testimonials |
+| `/about`            | `About`         | Story, mission, values, certifications    |
+| `/seeds`            | `Products`      | Searchable seed catalogue                 |
+| `/seeds/:slug`      | `ProductDetail` | Full characteristics for one variety      |
+| `/biological`       | `Products`      | Biological seed catalogue                 |
+| `/biological/:slug` | `ProductDetail` | Full characteristics for one variety      |
+| `/agri-solutions`   | `Services`      | Agri solutions, delivery process, FAQ     |
+| `/services`         | Redirect        | Redirects to `/agri-solutions`            |
+| `/gallery`          | `Gallery`       | Filterable photo grid                     |
+| `/dealers`          | `Dealers`       | Dealership pitch + application form       |
+| `/contact`          | `Contact`       | Enquiry form + contact details            |
+| `*`                 | `NotFound`      | 404 fallback                              |
 
 Legacy `/products` and `/products/:slug` URLs redirect to their `/seeds`
 equivalents. The former Biology Seeds category URL redirects to `/biological`.
@@ -117,19 +117,19 @@ equivalents. The former Biology Seeds category URL redirects to `/biological`.
 
 ## Where To Edit Things
 
-| I want to change...                | Edit this file                        |
-| ---------------------------------- | ------------------------------------- |
-| Phone, email, address, map link     | `src/data/siteData.js` → `SITE`       |
-| Navigation menu items                | `src/data/siteData.js` → `NAV_LINKS`  |
-| Social media links                   | `src/data/siteData.js` → `SOCIAL_LINKS` |
-| Home page stats                      | `src/data/siteData.js` → `STATS`      |
-| Why-choose-us blocks                 | `src/data/siteData.js` → `VALUES`     |
-| Services list                        | `src/data/siteData.js` → `SERVICES`   |
-| Testimonials                         | `src/data/siteData.js` → `TESTIMONIALS` |
-| Gallery photos and categories        | `src/data/siteData.js` → `GALLERY_*`  |
-| FAQs                                 | `src/data/siteData.js` → `FAQS`       |
-| Seed varieties and specifications    | `src/data/products.js`                |
-| Brand colours, fonts, spacing        | `src/index.css` → `:root` tokens      |
+| I want to change...               | Edit this file                          |
+| --------------------------------- | --------------------------------------- |
+| Phone, email, address, map link   | `src/data/siteData.js` → `SITE`         |
+| Navigation menu items             | `src/data/siteData.js` → `NAV_LINKS`    |
+| Social media links                | `src/data/siteData.js` → `SOCIAL_LINKS` |
+| Home page stats                   | `src/data/siteData.js` → `STATS`        |
+| Why-choose-us blocks              | `src/data/siteData.js` → `VALUES`       |
+| Services list                     | `src/data/siteData.js` → `SERVICES`     |
+| Testimonials                      | `src/data/siteData.js` → `TESTIMONIALS` |
+| Gallery photos and categories     | `src/data/siteData.js` → `GALLERY_*`    |
+| FAQs                              | `src/data/siteData.js` → `FAQS`         |
+| Seed varieties and specifications | `src/data/products.js`                  |
+| Brand colours, fonts, spacing     | `src/index.css` → `:root` tokens        |
 
 `src/data/products.js` holds `SEED_CATEGORIES` and `PRODUCTS`. A product
 slug must match its image file name in `public/images/products/`, e.g.
@@ -144,9 +144,9 @@ the catalogue grid and the detail page pick it up automatically.
 
 `server/server.cjs` exposes:
 
-| Method | Endpoint       | Body                                               |
-| ------ | -------------- | -------------------------------------------------- |
-| `GET`  | `/`            | health check, reports DB/mail status                |
+| Method | Endpoint       | Body                                                     |
+| ------ | -------------- | -------------------------------------------------------- |
+| `GET`  | `/`            | health check, reports DB/mail status                     |
 | `POST` | `/api/contact` | `{ formType, fullName, email, phone, subject, message }` |
 
 `formType` is `"contact"` or `"dealer"`. Dealer submissions also send
